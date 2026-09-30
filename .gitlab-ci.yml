@@ -14,8 +14,10 @@ variables:
 
 stages:
   - build
-  - deploy_staging
+  - deploy
 
+# Corre en todos los branches (main, test, prod).
+# Si falla, no se ejecuta ningún deploy.
 job_build_and_test:
   stage: build
   script:
@@ -28,9 +30,22 @@ job_build_and_test:
     reports:
       junit: reports/spec/rspec.xml
 
-job_deploy_staging:
-  stage: deploy_staging
+# Branch test -> ambiente render-test
+job_deploy_test:
+  stage: deploy
   script:
-    - curl --fail --show-error --silent "$DEPLOY_STAGING_URL?$DEPLOY_STAGING_PARAMS"
+    - curl --fail --show-error --silent "$DEPLOY_TEST_URL?$DEPLOY_TEST_PARAMS"
+  environment:
+    name: test
   only:
-    - render
+    - test
+
+# Branch prod -> ambiente render-prod
+job_deploy_prod:
+  stage: deploy
+  script:
+    - curl --fail --show-error --silent "$DEPLOY_PROD_URL?$DEPLOY_PROD_PARAMS"
+  environment:
+    name: prod
+  only:
+    - prod
