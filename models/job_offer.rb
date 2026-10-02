@@ -1,3 +1,5 @@
+require_relative 'tags'
+
 class JobOffer
   include ActiveModel::Validations
 
@@ -7,7 +9,7 @@ class JobOffer
 
   validates :title, presence: true
 
-  def initialize(data = {})
+  def initialize(data = {}, tags=Tags.new)
     @id = data[:id]
     @title = data[:title]
     @location = data[:location]
@@ -16,7 +18,7 @@ class JobOffer
     @updated_on = data[:updated_on]
     @created_on = data[:created_on]
     @user_id = data[:user_id]
-    @tags = data[:tags]
+    @tags = tags 
     validate!
   end
 

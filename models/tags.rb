@@ -1,7 +1,7 @@
 class Tags
 
-  attr_reader :names
-    
+  attr_accessor :names
+
   def initialize(names=[])
     @names = names
   end

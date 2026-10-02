@@ -66,7 +66,8 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :create do
-    job_offer = JobOffer.new(job_offer_params)
+    tags = Tags.new(job_offer_params[:tags].split(','))
+    job_offer = JobOffer.new(job_offer_params, tags)
     job_offer.owner = current_user
     if JobOfferRepository.new.save(job_offer)
       flash[:success] = 'Offer created'
