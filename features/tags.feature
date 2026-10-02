@@ -7,7 +7,7 @@ Feature: Tags
     Given I am logged in as job offerer
 
   Rule: An offer by default has no tags
-    @wip
+    
     Scenario: T1 - Create an offer without tags
       When I create a new offer with "Programmer vacancy" as the title
       Then I should see "Programmer vacancy" in my offers list
