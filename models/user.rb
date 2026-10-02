@@ -12,7 +12,7 @@ class User
   def initialize(data = {})
     @id = data[:id]
     @name = data[:name]
-    @email = data[:email]
+    @email = data[:email]&.downcase
     @crypted_password = if data[:password].nil?
                           data[:crypted_password]
                         else
