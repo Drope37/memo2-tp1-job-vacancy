@@ -37,3 +37,11 @@ class UnauthorizedOfferAccessError < StandardError
     super
   end
 end
+
+class DuplicatedEmailError < StandardError
+  DEFAULT_MESSAGE = 'Email already registered'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

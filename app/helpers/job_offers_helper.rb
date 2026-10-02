@@ -28,8 +28,7 @@ JobVacancy::App.helpers do
   end
 
   def build_job_board
-    JobBoard.new(job_offer_repository: JobOfferRepository.new,
-                 job_application_repository: JobApplicationRepository.new,
-                 clock_repository: ClockRepository.new)
+    JobBoard.new(job_offer_repository: JobOfferRepository.new, clock_repository: ClockRepository.new,
+                 job_application_repository: JobApplicationRepository.new, user_repository: UserRepository.new)
   end
 end
