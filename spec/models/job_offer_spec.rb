@@ -37,5 +37,11 @@ describe JobOffer do
       job_offer = described_class.new(title: 'a title')
       expect(job_offer.tags).to be nil
     end
+
+    it 'should add the tags provided to the job offer' do
+      tags = 'ruby,python'
+      job_offer = described_class.new(title: 'a title', tags: tags)
+      expect(job_offer.tags).to eq tags
+    end
   end
 end
