@@ -4,12 +4,11 @@ Feature: Unique email registration
   I want to register with an email that nobody else uses
 
   Rule: Email must have a valid format
-    @wip
+
     Scenario: MR1 - Register with a valid and new email
       When I register with email "register@test.com"
       Then I should see "User created"
     
-    @wip
     Scenario: MR2 - Cannot register with an invalid email
       When I register with email "register@test"
       Then I should see an invalid email error message
