@@ -3,10 +3,10 @@ DEFAULT_PASSWORD = 'Passw0rd!'.freeze
 
 def register(email:, name: DEFAULT_NAME, password: DEFAULT_PASSWORD, confirmation: DEFAULT_PASSWORD)
   visit '/register'
-  fill_in('user[name]', with: name)
-  fill_in('user[email]', with: email)
-  fill_in('user[password]', with: password)
-  fill_in('user[password_confirmation]', with: confirmation)
+  fill_in('registration_form[name]', with: name)
+  fill_in('registration_form[email]', with: email)
+  fill_in('registration_form[password]', with: password)
+  fill_in('registration_form[password_confirmation]', with: confirmation)
   click_button('Create')
 end
 
@@ -16,6 +16,10 @@ end
 
 When('I register with email {string}') do |email|
   register(email:)
+end
+
+When('I register with name {string}, email {string}, password {string} and confirmation {string}') do |name, email, password, confirmation|
+  register(email:, name:, password:, confirmation:)
 end
 
 Then('I should see {string}') do |text|
@@ -28,4 +32,20 @@ end
 
 Then('I should see a duplicated email error message') do
   page.should have_content(DuplicatedEmailError.new.message)
+end
+
+Then('the name field should contain {string}') do |name|
+  expect(find_field('registration_form[name]').value).to eq name
+end
+
+Then('the email field should be empty') do
+  expect(find_field('registration_form[email]').value.to_s).to be_empty
+end
+
+Then('the password field should contain {string}') do |password|
+  expect(find_field('registration_form[password]').value).to eq password
+end
+
+Then('the password confirmation field should contain {string}') do |confirmation|
+  expect(find_field('registration_form[password_confirmation]').value).to eq confirmation
 end

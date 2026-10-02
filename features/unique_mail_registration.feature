@@ -28,7 +28,7 @@ Feature: Unique email registration
       Then I should see a duplicated email error message
 
   Rule: Valid form data is kept when registration fails
-    @wip
+  
     Scenario: MR5 - Valid fields are kept and the invalid email is cleared
       Given a user is registered with email "register@test.com"
       When I register with name "John", email "register@test.com", password "Passw0rd!" and confirmation "Passw0rd!"
