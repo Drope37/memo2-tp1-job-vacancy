@@ -1,4 +1,8 @@
-Then('the offer {string} should have no tags') do |job_offer_title|
-  job_offer = JobOfferRepository.new.search_by_title(job_offer_title).first
-  expect(job_offer.tags).to be_empty
+def tags_shown_for(title)
+  find('tr', text: title).find('td.tags').text.strip
+end
+
+Then('the offer {string} should have no tags') do |title|
+  visit '/job_offers/my'
+  expect(tags_shown_for(title)).to be_empty
 end

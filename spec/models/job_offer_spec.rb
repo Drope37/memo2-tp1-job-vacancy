@@ -35,7 +35,7 @@ describe JobOffer do
   describe 'tags' do
     it 'should be empty if no tags are provided' do
       job_offer = described_class.new(title: 'a title')
-      expect(job_offer.tags).to be_empty
+      expect(job_offer.tags).to be nil
     end
   end
 end

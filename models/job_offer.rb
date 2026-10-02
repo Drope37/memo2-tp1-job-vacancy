@@ -16,7 +16,7 @@ class JobOffer
     @updated_on = data[:updated_on]
     @created_on = data[:created_on]
     @user_id = data[:user_id]
-    @tags = data[:tags] || []
+    @tags = data[:tags]
     validate!
   end
 
