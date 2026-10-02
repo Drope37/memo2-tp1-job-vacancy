@@ -39,8 +39,8 @@ describe JobOffer do
     end
 
     it 'should add the tags provided to the job offer' do
-      tags = Tags.new(['ruby', 'python'])
-      job_offer = described_class.new({title: 'a title'}, tags)
+      tags = Tags.new(%w[ruby python])
+      job_offer = described_class.new({ title: 'a title' }, tags)
       expect(job_offer.tags).to eq tags
     end
   end

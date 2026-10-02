@@ -1,8 +1,7 @@
 class Tags
-
   attr_accessor :names
 
-  def initialize(names=[])
+  def initialize(names = [])
     @names = names
   end
 

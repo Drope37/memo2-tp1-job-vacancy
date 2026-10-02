@@ -14,7 +14,7 @@ Feature: Tags
       And the offer "Programmer vacancy" should have no tags
 
   Rule: An offer can have maximum 5 tags
-    @wip
+
     Scenario: T2 - Create an offer with 5 tags
       When I create a new offer with "Programmer vacancy" as the title and "ruby,java,python,go,rust" as tags
       Then I should see the tags "ruby,java,python,go,rust" for "Programmer vacancy" in my offers list

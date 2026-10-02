@@ -9,7 +9,7 @@ class JobOffer
 
   validates :title, presence: true
 
-  def initialize(data = {}, tags=Tags.new)
+  def initialize(data = {}, tags = Tags.new)
     @id = data[:id]
     @title = data[:title]
     @location = data[:location]
@@ -18,7 +18,7 @@ class JobOffer
     @updated_on = data[:updated_on]
     @created_on = data[:created_on]
     @user_id = data[:user_id]
-    @tags = tags 
+    @tags = tags
     validate!
   end
 

@@ -23,6 +23,14 @@ class JobOfferRepository < BaseRepository
     load_collection dataset.where(Sequel.like(:title, "%#{title}%"))
   end
 
+  def save(offer)
+    DB.transaction do
+      saved = super
+      persist_tags(offer) if saved
+      saved
+    end
+  end
+
   protected
 
   def load_object(a_record)
@@ -30,7 +38,19 @@ class JobOfferRepository < BaseRepository
     # TODO: Eager load user to avoid N+1 queries
     user = UserRepository.new.find(job_offer.user_id)
     job_offer.owner = user
+
+    tag_names = DB[:job_offer_tags]
+                .where(job_offer_id: job_offer.id)
+                .select_map(:tag)
+    job_offer.tags = Tags.new(tag_names)
     job_offer
+  end
+
+  def persist_tags(offer)
+    DB[:job_offer_tags].where(job_offer_id: offer.id).delete
+    offer.tags.names.each do |tag|
+      DB[:job_offer_tags].insert(job_offer_id: offer.id, tag:)
+    end
   end
 
   def changeset(offer)
