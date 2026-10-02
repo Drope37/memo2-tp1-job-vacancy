@@ -1,10 +1,17 @@
 require_relative '../errors/errors'
 
 class JobBoard
-  def initialize(job_offer_repository:, job_application_repository:, clock_repository:)
+  def initialize(job_offer_repository:, job_application_repository:, clock_repository:, user_repository:)
     @job_offer_repository = job_offer_repository
     @job_application_repository = job_application_repository
     @clock_repository = clock_repository
+    @user_repository = user_repository
+  end
+
+  def register(user)
+    raise DuplicatedEmailError if @user_repository.exists_with_email?(user.email)
+
+    @user_repository.save(user)
   end
 
   def apply_to_offer(email:, offer_id:, applicant_name:, applicant_surname:, applicant_birth_date:)

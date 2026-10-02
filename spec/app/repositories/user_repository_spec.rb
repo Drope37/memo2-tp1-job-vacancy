@@ -22,4 +22,14 @@ describe UserRepository do
 
     expect(users.size).to eq(initial_user_count + 1)
   end
+
+  it 'should know when a user with an email exists' do
+    repository.save(User.new(name: 'Joe', email: 'joe@doe.com', crypted_password: 'secure_pwd'))
+
+    expect(repository.exists_with_email?('joe@doe.com')).to eq true
+  end
+
+  it 'should know when no user has an email' do
+    expect(repository.exists_with_email?('nobody@doe.com')).to eq false
+  end
 end

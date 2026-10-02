@@ -26,10 +26,10 @@ When('another offerer tries to see the applicants list for {string}') do |offer_
   offer = JobOfferRepository.new.search_by_title(offer_title).first
 
   visit '/register'
-  fill_in('user[name]', with: 'Other Offerer')
-  fill_in('user[email]', with: 'other-offerer@test.com')
-  fill_in('user[password]', with: 'Passw0rd!')
-  fill_in('user[password_confirmation]', with: 'Passw0rd!')
+  fill_in('registration_form[name]', with: 'Other Offerer')
+  fill_in('registration_form[email]', with: 'other-offerer@test.com')
+  fill_in('registration_form[password]', with: 'Passw0rd!')
+  fill_in('registration_form[password_confirmation]', with: 'Passw0rd!')
   click_button('Create')
 
   visit '/login'

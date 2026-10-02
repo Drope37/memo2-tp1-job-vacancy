@@ -38,6 +38,15 @@ describe User do
     end
   end
 
+  describe 'email' do
+    it 'should be stored in lowercase' do
+      user = described_class.new(name: 'John Doe', email: 'John@doe.com',
+                                 crypted_password: 'a_secure_passWord!')
+
+      expect(user.email).to eq 'john@doe.com'
+    end
+  end
+
   describe 'has password?' do
     let(:password) { 'password' }
     let(:user) do
