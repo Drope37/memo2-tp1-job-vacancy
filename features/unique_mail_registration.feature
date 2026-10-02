@@ -14,14 +14,14 @@ Feature: Unique email registration
       Then I should see an invalid email error message
 
   Rule: Email must be unique
-    @wip
+
     Scenario: MR3 - Cannot register with an email already registered
       Given a user is registered with email "register@test.com"
       When I register with email "register@test.com"
       Then I should see a duplicated email error message
 
   Rule: Email is case insensitive
-    @wip
+  
     Scenario: MR4 - Cannot register with an email already registered in a different case
       Given a user is registered with email "register@test.com"
       When I register with email "REGISTER@test.com"

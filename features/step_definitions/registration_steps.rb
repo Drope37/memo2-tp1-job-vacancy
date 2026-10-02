@@ -10,6 +10,10 @@ def register(email:, name: DEFAULT_NAME, password: DEFAULT_PASSWORD, confirmatio
   click_button('Create')
 end
 
+Given('a user is registered with email {string}') do |email|
+  UserRepository.new.save(User.new(name: DEFAULT_NAME, email:, password: DEFAULT_PASSWORD))
+end
+
 When('I register with email {string}') do |email|
   register(email:)
 end
@@ -20,4 +24,8 @@ end
 
 Then('I should see an invalid email error message') do
   page.should have_content('Email invalid')
+end
+
+Then('I should see a duplicated email error message') do
+  page.should have_content(DuplicatedEmailError.new.message)
 end

@@ -11,7 +11,7 @@ JobVacancy::App.controllers :users do
     @user = User.new(params[:user])
 
     if params[:user][:password] == password_confirmation
-      if UserRepository.new.save(@user)
+      if build_job_board.register(@user)
         flash[:success] = 'User created'
         redirect '/'
       else
@@ -22,5 +22,8 @@ JobVacancy::App.controllers :users do
       flash.now[:error] = 'Passwords do not match'
       render 'users/new'
     end
+  rescue DuplicatedEmailError => e
+    flash.now[:error] = e.message
+    render 'users/new'
   end
 end
