@@ -7,6 +7,10 @@ class UserRepository < BaseRepository
     load_object(row) unless row.nil?
   end
 
+  def exists_with_email?(email)
+    dataset.where(email:).any?
+  end
+
   protected
 
   def changeset(user)
