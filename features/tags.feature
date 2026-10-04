@@ -36,7 +36,7 @@ Feature: Tags
       And I should not see "Programmer vacancy" in my offers list
 
   Rule: Tags are case insensitive
-    @wip
+
     Scenario: T6 - Tags in uppercase are shown in lowercase
       When I create a new offer with "Programmer vacancy" as the title and "RUBY" as tags
       Then I should see the tags "ruby" for "Programmer vacancy" in my offers list

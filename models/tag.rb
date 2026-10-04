@@ -6,6 +6,6 @@ class Tag
   def initialize(name)
     raise TagTooManyCharactersError if name.length > MAX_CHARACTERS
 
-    @name = name
+    @name = name.downcase
   end
 end
