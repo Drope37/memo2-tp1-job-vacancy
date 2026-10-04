@@ -44,10 +44,10 @@ describe JobOfferRepository do
   end
 
   it 'should persist tags when saving a job offer' do
-    tags = Tags.new(%w[ruby java python])
-    job_offer = JobOffer.new({ title: 'a title', updated_on: Date.today, is_active: true, user_id: owner.id }, tags)
+    tag_list = TagList.new(%w[ruby java python])
+    job_offer = JobOffer.new({ title: 'a title', updated_on: Date.today, is_active: true, user_id: owner.id }, tag_list)
     repository.save(job_offer)
     saved_offer = repository.find(job_offer.id)
-    expect(saved_offer.tags.names).to match_array(%w[ruby java python])
+    expect(saved_offer.tag_list.tags.map(&:name)).to match_array(%w[ruby java python])
   end
 end

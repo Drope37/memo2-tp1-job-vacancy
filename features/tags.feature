@@ -29,7 +29,7 @@ Feature: Tags
     Scenario: T4 - Create an offer with a tag of 20 characters
       When I create a new offer with "Programmer vacancy" as the title and "abcdefghijklmnopqrst" as tags
       Then I should see the tags "abcdefghijklmnopqrst" for "Programmer vacancy" in my offers list
-    @wip
+   
     Scenario: T5 - Try to create an offer with a tag of 21 characters
       When I create a new offer with "Programmer vacancy" as the title and "abcdefghijklmnopqrstu" as tags
       Then I should see a too many characters error message

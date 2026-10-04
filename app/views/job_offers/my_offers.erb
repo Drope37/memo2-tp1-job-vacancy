@@ -21,7 +21,7 @@
 			<%= offer.description %>
 		</td>	
 		<td class="tags">
-			<%= offer.tags.names.join(',') %>
+			<%= offer.tag_list.tags.map(&:name).join(',') %>
 		</td>	
 		<td>
 			<%= offer.is_active %>

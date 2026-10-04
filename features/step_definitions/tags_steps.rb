@@ -22,3 +22,7 @@ end
 Then('I should see a too many tags error message') do
   page.should have_content(TooManyTagsError.new.message)
 end
+
+Then('I should see a too many characters error message') do
+  page.should have_content(TagTooManyCharactersError.new.message)
+end

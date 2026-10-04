@@ -42,14 +42,14 @@ class JobOfferRepository < BaseRepository
     tag_names = DB[:job_offer_tags]
                 .where(job_offer_id: job_offer.id)
                 .select_map(:tag)
-    job_offer.tags = Tags.new(tag_names)
+    job_offer.tag_list = TagList.new(tag_names)
     job_offer
   end
 
   def persist_tags(offer)
     DB[:job_offer_tags].where(job_offer_id: offer.id).delete
-    offer.tags.names.each do |tag|
-      DB[:job_offer_tags].insert(job_offer_id: offer.id, tag:)
+    offer.tag_list.tags.each do |tag|
+      DB[:job_offer_tags].insert(job_offer_id: offer.id, tag: tag.name)
     end
   end
 

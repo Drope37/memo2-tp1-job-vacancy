@@ -53,3 +53,11 @@ class TooManyTagsError < StandardError
     super
   end
 end
+
+class TagTooManyCharactersError < StandardError
+  DEFAULT_MESSAGE = 'Too many characters in tags'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
