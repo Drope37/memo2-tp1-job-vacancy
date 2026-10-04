@@ -18,10 +18,10 @@ Feature: Tags
     Scenario: T2 - Create an offer with 5 tags
       When I create a new offer with "Programmer vacancy" as the title and "ruby,java,python,go,rust" as tags
       Then I should see the tags "ruby,java,python,go,rust" for "Programmer vacancy" in my offers list
-    @wip
+
     Scenario: T3 - Try to create an offer with 6 tags
       When I create a new offer with "Programmer vacancy" as the title and "ruby,java,python,go,rust,elixir" as tags
-      Then I should see an too many tags error message
+      Then I should see a too many tags error message
       And I should not see "Programmer vacancy" in my offers list
 
   Rule: A tag can have maximum 20 characters

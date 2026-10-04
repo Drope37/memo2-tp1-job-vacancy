@@ -73,6 +73,10 @@ JobVacancy::App.controllers :job_offers do
       flash[:success] = 'Offer created'
       redirect '/job_offers/my'
     end
+  rescue TooManyTagsError => e
+    @job_offer = JobOfferForm.new
+    flash.now[:error] = e.message
+    render 'job_offers/new'
   rescue ActiveModel::ValidationError => e
     @job_offer = JobOfferForm.new
     @errors = e.model.errors

@@ -45,3 +45,11 @@ class DuplicatedEmailError < StandardError
     super
   end
 end
+
+class TooManyTagsError < StandardError
+  DEFAULT_MESSAGE = 'Too many tags'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

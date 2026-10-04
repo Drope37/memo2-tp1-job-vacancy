@@ -18,3 +18,7 @@ Then('I should see the tags {string} for {string} in my offers list') do |tags, 
   visit 'job_offers/my'
   expect(tags_shown_for(title)).to eq tags
 end
+
+Then('I should see a too many tags error message') do
+  page.should have_content(TooManyTagsError.new.message)
+end
