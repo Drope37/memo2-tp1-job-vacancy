@@ -7,7 +7,7 @@ class JobOfferForm
     form.title = a_job_offer.title
     form.location = a_job_offer.location
     form.description = a_job_offer.description
-    form.tags = a_job_offer.tags
+    form.tags = a_job_offer.tags.names.join(',')
     form
   end
 end

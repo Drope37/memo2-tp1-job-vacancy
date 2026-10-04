@@ -81,7 +81,8 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :update, with: :offer_id do
-    @job_offer = JobOffer.new(job_offer_params.merge(id: params[:offer_id]))
+    tags = Tags.new(job_offer_params[:tags].split(','))
+    @job_offer = JobOffer.new(job_offer_params.merge(id: params[:offer_id]), tags)
     @job_offer.owner = current_user
 
     if JobOfferRepository.new.save(@job_offer)
