@@ -4,8 +4,9 @@ class Tag
   attr_reader :name
 
   def initialize(name)
-    raise TagTooManyCharactersError if name.length > MAX_CHARACTERS
+    normalized_name = name.strip.downcase
+    raise TagTooManyCharactersError if normalized_name.length > MAX_CHARACTERS
 
-    @name = name.downcase
+    @name = normalized_name
   end
 end

@@ -30,6 +30,11 @@ describe TagList do
     expect(tag_list.tags.map(&:name)).to eq %w[ruby java rust python node]
   end
 
+  it 'should ignore empty tags' do
+    tag_list = described_class.new(['', 'ruby', '', 'python'])
+    expect(tag_list.tags.map(&:name)).to eq %w[ruby python]
+  end
+
   describe 'empty?' do
     it 'should be true when no tags are provided' do
       tag_list = described_class.new

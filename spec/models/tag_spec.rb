@@ -14,4 +14,9 @@ describe Tag do
     tag = described_class.new('RUBY')
     expect(tag.name).to eq 'ruby'
   end
+
+  it 'should create a tag with whitespace stripped' do
+    tag = described_class.new('  ruby  ')
+    expect(tag.name).to eq 'ruby'
+  end
 end
