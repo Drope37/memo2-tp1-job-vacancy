@@ -94,11 +94,13 @@ JobVacancy::App.controllers :job_offers do
       redirect '/job_offers/my'
     end
   rescue TooManyTagsError, TagTooManyCharactersError => e
-    @job_offer = JobOfferForm.new
+    job_offer = build_job_board.find_offer_for_edit(offer_id: params[:offer_id], user: current_user)
+    @job_offer = JobOfferForm.from(job_offer)
     flash.now[:error] = e.message
     render 'job_offers/edit'
   rescue ActiveModel::ValidationError => e
-    @job_offer = JobOfferForm.new
+    job_offer = build_job_board.find_offer_for_edit(offer_id: params[:offer_id], user: current_user)
+    @job_offer = JobOfferForm.from(job_offer)
     @errors = e.model.errors
     flash.now[:error] = 'Please review the errors'
     render 'job_offers/edit'
