@@ -4,9 +4,9 @@ class TagList
   MAX_TAGS = 5
 
   def initialize(tag_names = [])
+    tag_names = tag_names.uniq(&:downcase)
     raise TooManyTagsError if tag_names.length > MAX_TAGS
 
-    tag_names = tag_names.uniq(&:downcase)
     @tags = []
     tag_names.each do |tag_name|
       @tags << Tag.new(tag_name)

@@ -50,7 +50,7 @@ Feature: Tags
     Scenario: T8 - Tags that differ only in case are shown once
       When I create a new offer with "Programmer vacancy" as the title and "Ruby,ruby" as tags
       Then I should see the tags "ruby" for "Programmer vacancy" in my offers list
-    @wip
+    
     Scenario: T9 - Create an offer with 6 tags where one is repeated
       When I create a new offer with "Programmer vacancy" as the title and "ruby,java,python,go,rust,ruby" as tags
       Then I should see the tags "ruby,java,python,go,rust" for "Programmer vacancy" in my offers list

@@ -25,6 +25,11 @@ describe TagList do
     expect(tag_list.tags.map(&:name)).to eq %w[ruby]
   end
 
+  it 'should accept 6 tags when one of them is repeated' do
+    tag_list = described_class.new(%w[ruby java rust python node RUBY])
+    expect(tag_list.tags.map(&:name)).to eq %w[ruby java rust python node]
+  end
+
   describe 'empty?' do
     it 'should be true when no tags are provided' do
       tag_list = described_class.new
