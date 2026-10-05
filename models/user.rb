@@ -1,4 +1,4 @@
-require_relative 'premium_plan'
+require_relative 'plan_catalog'
 
 class User
   include ActiveModel::Validations
@@ -22,7 +22,7 @@ class User
                         else
                           Crypto.encrypt(data[:password])
                         end
-    @plan = PremiumPlan.new
+    @plan = data[:plan] || PlanCatalog.default
     @updated_on = data[:updated_on]
     @created_on = data[:created_on]
   end

@@ -10,7 +10,6 @@ Feature: Free subscription
       When I access the registration page
       Then the plan "Free" should be selected
 
-    @wip
     Scenario: FS2 - Register without changing the plan gives a free subscription
       Given I register with email "free@test.com"
       When I log in with email "free@test.com"

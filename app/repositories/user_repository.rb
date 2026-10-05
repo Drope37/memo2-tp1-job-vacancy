@@ -13,11 +13,16 @@ class UserRepository < BaseRepository
 
   protected
 
+  def load_object(a_record)
+    super(a_record.merge(plan: PlanCatalog.named(a_record[:plan])))
+  end
+
   def changeset(user)
     {
       name: user.name,
       crypted_password: user.crypted_password,
-      email: user.email
+      email: user.email,
+      plan: user.plan.name
     }
   end
 end

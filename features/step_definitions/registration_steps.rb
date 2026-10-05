@@ -33,6 +33,13 @@ When('I log in with email {string}') do |email|
   log_in(email)
 end
 
+Given('I am logged in as a {string} job offerer') do |plan_name|
+  @offerer = User.new(name: DEFAULT_NAME, email: 'subscriber@test.com', password: DEFAULT_PASSWORD,
+                      plan: PlanCatalog.named(plan_name))
+  UserRepository.new.save(@offerer)
+  log_in(@offerer.email)
+end
+
 Then('I should see {string}') do |text|
   page.should have_content(text)
 end

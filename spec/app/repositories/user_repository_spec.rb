@@ -32,4 +32,10 @@ describe UserRepository do
   it 'should know when no user has an email' do
     expect(repository.exists_with_email?('nobody@doe.com')).to eq false
   end
+
+  it 'should keep the plan of a user' do
+    repository.save(User.new(name: 'Joe', email: 'joe@doe.com', crypted_password: 'secure_pwd', plan: PremiumPlan.new))
+
+    expect(repository.find_by_email('joe@doe.com').plan.name).to eq 'Premium'
+  end
 end
