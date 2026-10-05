@@ -5,7 +5,6 @@ Feature: Free subscription
 
   Rule: The plan is chosen when registering and free is selected by default
 
-    @wip
     Scenario: FS1 - The registration form has the free plan selected by default
       When I access the registration page
       Then the plan "Free" should be selected
@@ -15,13 +14,11 @@ Feature: Free subscription
       When I log in with email "free@test.com"
       Then I should see "free@test.com (Free)"
 
-    @wip
     Scenario: FS3 - Register choosing the free plan gives a free subscription
       Given I register with email "free@test.com" and plan "Free"
       When I log in with email "free@test.com"
       Then I should see "free@test.com (Free)"
 
-    @wip
     Scenario: FS4 - Register choosing the premium plan gives a premium subscription
       Given I register with email "premium@test.com" and plan "Premium"
       When I log in with email "premium@test.com"

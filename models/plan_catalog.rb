@@ -12,4 +12,8 @@ class PlanCatalog
   def self.named(name)
     PLANS.find { |plan| plan.name == name } || raise(UnknownPlanError)
   end
+
+  def self.names
+    PLANS.map(&:name)
+  end
 end

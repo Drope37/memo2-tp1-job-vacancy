@@ -13,4 +13,8 @@ describe PlanCatalog do
   it 'should not find an unknown plan' do
     expect { described_class.named('Gold') }.to raise_error(UnknownPlanError)
   end
+
+  it 'should list the names of the plans' do
+    expect(described_class.names).to eq %w[Free Premium]
+  end
 end
