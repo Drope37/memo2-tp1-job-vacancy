@@ -66,12 +66,17 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :create do
-    job_offer = JobOffer.new(job_offer_params)
+    tag_list = TagList.new(job_offer_params[:tags].split(','))
+    job_offer = JobOffer.new(job_offer_params, tag_list)
     job_offer.owner = current_user
     if JobOfferRepository.new.save(job_offer)
       flash[:success] = 'Offer created'
       redirect '/job_offers/my'
     end
+  rescue TooManyTagsError, TagTooManyCharactersError => e
+    @job_offer = JobOfferForm.new
+    flash.now[:error] = e.message
+    render 'job_offers/new'
   rescue ActiveModel::ValidationError => e
     @job_offer = JobOfferForm.new
     @errors = e.model.errors
@@ -80,15 +85,22 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :update, with: :offer_id do
-    @job_offer = JobOffer.new(job_offer_params.merge(id: params[:offer_id]))
+    tag_list = TagList.new(job_offer_params[:tags].split(','))
+    @job_offer = JobOffer.new(job_offer_params.merge(id: params[:offer_id]), tag_list)
     @job_offer.owner = current_user
 
     if JobOfferRepository.new.save(@job_offer)
       flash[:success] = 'Offer updated'
       redirect '/job_offers/my'
     end
+  rescue TooManyTagsError, TagTooManyCharactersError => e
+    job_offer = build_job_board.find_offer_for_edit(offer_id: params[:offer_id], user: current_user)
+    @job_offer = JobOfferForm.from(job_offer)
+    flash.now[:error] = e.message
+    render 'job_offers/edit'
   rescue ActiveModel::ValidationError => e
-    @job_offer = JobOfferForm.new
+    job_offer = build_job_board.find_offer_for_edit(offer_id: params[:offer_id], user: current_user)
+    @job_offer = JobOfferForm.from(job_offer)
     @errors = e.model.errors
     flash.now[:error] = 'Please review the errors'
     render 'job_offers/edit'

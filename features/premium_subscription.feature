@@ -1,5 +1,3 @@
-@wip
-
 Feature: Premium subscription
   In order to publish offers without limits
   As a job offerer
