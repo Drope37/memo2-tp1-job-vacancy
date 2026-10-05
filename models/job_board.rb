@@ -14,6 +14,14 @@ class JobBoard
     @user_repository.save(user)
   end
 
+  def create_offer(job_offer:, owner:)
+    today = @clock_repository.current_date
+    owner.plan.verify_offer_limit(offers_created_in_month_of(today, owner))
+    job_offer.owner = owner
+    job_offer.created_on = today
+    @job_offer_repository.save(job_offer)
+  end
+
   def apply_to_offer(email:, offer_id:, applicant_name:, applicant_surname:, applicant_birth_date:)
     job_offer = find_offer(offer_id)
     applicant = Applicant.new(email:, name: applicant_name, surname: applicant_surname,
@@ -62,6 +70,10 @@ class JobBoard
     raise UnauthorizedOfferAccessError unless job_offer.owned_by?(user)
 
     job_offer
+  end
+
+  def offers_created_in_month_of(date, owner)
+    @job_offer_repository.count_created_by(owner:, since: Date.new(date.year, date.month, 1))
   end
 
   # NOTE: calling the framework's mailer directly here breaks hexagonal architecture

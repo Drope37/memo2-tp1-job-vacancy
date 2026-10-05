@@ -61,3 +61,17 @@ class TagTooManyCharactersError < StandardError
     super
   end
 end
+
+class UnknownPlanError < StandardError
+  DEFAULT_MESSAGE = 'Unknown plan'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
+
+class OfferLimitReachedError < StandardError
+  def initialize(limit)
+    super("You reached the limit of #{limit} offers per month of your plan")
+  end
+end

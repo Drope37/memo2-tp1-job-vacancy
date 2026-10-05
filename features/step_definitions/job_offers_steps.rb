@@ -9,10 +9,8 @@ When(/^I browse the default page$/) do
 end
 
 Given(/^I am logged in as job offerer$/) do
-  visit '/login'
-  fill_in('user[email]', with: 'offerer@test.com')
-  fill_in('user[password]', with: 'Passw0rd!')
-  click_button('Login')
+  @offerer = UserRepository.new.find_by_email('offerer@test.com')
+  log_in(@offerer.email)
   page.should have_content('offerer@test.com')
 end
 
@@ -71,10 +69,9 @@ And(/^I delete it$/) do
 end
 
 Given('I have {int} offers in my offers list') do |amount|
-  owner = UserRepository.new.find_by_email('offerer@test.com')
   amount.times do |number|
     offer = JobOffer.new(title: "Offer #{number}", location: 'a nice job', description: 'a nice job')
-    offer.owner = owner
+    offer.owner = @offerer
     JobOfferRepository.new.save(offer)
   end
 end

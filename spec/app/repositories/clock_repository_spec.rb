@@ -23,7 +23,7 @@ describe ClockRepository, :integration do
     expect(repo_b.current_date).to eq(Date.new(2020, 5, 2))
   end
 
-  it 'If the table ended up empty, current_date reseed it instead of crashing' do
+  it 'The current date is today when the table is empty' do
     repo = described_class.new
     repo.delete_all
 
@@ -38,5 +38,14 @@ describe ClockRepository, :integration do
     repo.set(new_date)
 
     expect(repo.current_date).to eq(new_date)
+  end
+
+  it 'should follow the system date when no date was set' do
+    repo = described_class.new
+    allow(Date).to receive(:today).and_return(Date.new(2026, 10, 31))
+    repo.current_date
+    allow(Date).to receive(:today).and_return(Date.new(2026, 11, 1))
+
+    expect(repo.current_date).to eq(Date.new(2026, 11, 1))
   end
 end
