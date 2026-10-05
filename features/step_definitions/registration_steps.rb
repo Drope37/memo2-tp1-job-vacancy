@@ -10,6 +10,13 @@ def register(email:, name: DEFAULT_NAME, password: DEFAULT_PASSWORD, confirmatio
   click_button('Create')
 end
 
+def log_in(email)
+  visit '/login'
+  fill_in('user[email]', with: email)
+  fill_in('user[password]', with: DEFAULT_PASSWORD)
+  click_button('Login')
+end
+
 Given('a user is registered with email {string}') do |email|
   UserRepository.new.save(User.new(name: DEFAULT_NAME, email:, password: DEFAULT_PASSWORD))
 end
@@ -23,10 +30,7 @@ When('I register with name {string}, email {string}, password {string} and confi
 end
 
 When('I log in with email {string}') do |email|
-  visit '/login'
-  fill_in('user[email]', with: email)
-  fill_in('user[password]', with: DEFAULT_PASSWORD)
-  click_button('Login')
+  log_in(email)
 end
 
 Then('I should see {string}') do |text|
