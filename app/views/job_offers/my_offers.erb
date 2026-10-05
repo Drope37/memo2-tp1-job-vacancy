@@ -4,6 +4,7 @@
 		<th>Title</th>
 		<th>Location</th>
 		<th>Description</th>
+		<th>Tags</th>
 		<th>Is active</th>
 		<th>Actions</th>
 	</tr>
@@ -18,7 +19,10 @@
 		</td>
 		<td>
 			<%= offer.description %>
-		</td>		
+		</td>	
+		<td class="tags">
+			<%= offer.tag_list.tags.map(&:name).join(',') %>
+		</td>	
 		<td>
 			<%= offer.is_active %>
 		</td>		

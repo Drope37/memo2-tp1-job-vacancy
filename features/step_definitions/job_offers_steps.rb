@@ -69,3 +69,12 @@ end
 And(/^I delete it$/) do
   click_button('Delete')
 end
+
+Given('I have {int} offers in my offers list') do |amount|
+  owner = UserRepository.new.find_by_email('offerer@test.com')
+  amount.times do |number|
+    offer = JobOffer.new(title: "Offer #{number}", location: 'a nice job', description: 'a nice job')
+    offer.owner = owner
+    JobOfferRepository.new.save(offer)
+  end
+end

@@ -35,7 +35,13 @@ describe JobOffer do
   describe 'tags' do
     it 'should be empty if no tags are provided' do
       job_offer = described_class.new(title: 'a title')
-      expect(job_offer.tags).to be_empty
+      expect(job_offer.tag_list.empty?).to be true
+    end
+
+    it 'should add the tags provided to the job offer' do
+      tag_list = TagList.new(%w[ruby python])
+      job_offer = described_class.new({ title: 'a title' }, tag_list)
+      expect(job_offer.tag_list).to eq tag_list
     end
   end
 end

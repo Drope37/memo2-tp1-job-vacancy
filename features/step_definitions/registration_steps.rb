@@ -22,6 +22,13 @@ When('I register with name {string}, email {string}, password {string} and confi
   register(email:, name:, password:, confirmation:)
 end
 
+When('I log in with email {string}') do |email|
+  visit '/login'
+  fill_in('user[email]', with: email)
+  fill_in('user[password]', with: DEFAULT_PASSWORD)
+  click_button('Login')
+end
+
 Then('I should see {string}') do |text|
   page.should have_content(text)
 end
