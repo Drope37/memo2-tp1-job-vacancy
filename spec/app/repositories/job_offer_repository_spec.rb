@@ -72,4 +72,13 @@ describe JobOfferRepository do
       expect(repository.count_created_by(owner:, since: Date.new(2026, 10, 1))).to eq 0
     end
   end
+
+  it 'should keep the creation date when an offer is updated' do
+    offer = JobOffer.new(title: 'a title', created_on: Date.new(2026, 10, 15), user_id: owner.id)
+    repository.save(offer)
+
+    repository.save(JobOffer.new(id: offer.id, title: 'a new title', user_id: owner.id))
+
+    expect(repository.find(offer.id).created_on).to eq Date.new(2026, 10, 15)
+  end
 end
