@@ -10,4 +10,8 @@ class UserDoubleRepository
     self.class.storage << user
     true
   end
+
+  def exists_with_email?(email)
+    self.class.storage.any? { |user| user.email == email }
+  end
 end

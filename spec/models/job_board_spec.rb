@@ -11,7 +11,8 @@ describe JobBoard do
   let(:job_board) do
     described_class.new(job_offer_repository: JobOfferDoubleRepository.new,
                         job_application_repository: JobApplicationDoubleRepository.new,
-                        clock_repository:)
+                        clock_repository:,
+                        user_repository: UserDoubleRepository.new)
   end
 
   let(:owner) do
@@ -189,6 +190,34 @@ describe JobBoard do
       expect do
         job_board.remove_offer(offer_id: 99, user: owner)
       end.to raise_error(InexistentOfferError)
+    end
+  end
+
+  describe 'register' do
+    before(:each) do
+      UserDoubleRepository.storage = []
+    end
+
+    def user_with_email(email)
+      User.new(name: 'John', email:, crypted_password: 'secure_pwd')
+    end
+
+    it 'should register a user whose email is not registered' do
+      job_board.register(user_with_email('john@doe.com'))
+
+      expect(UserDoubleRepository.new.exists_with_email?('john@doe.com')).to eq true
+    end
+
+    it 'should reject a user whose email is already registered' do
+      job_board.register(user_with_email('john@doe.com'))
+
+      expect { job_board.register(user_with_email('john@doe.com')) }.to raise_error(DuplicatedEmailError)
+    end
+
+    it 'should reject a user whose email is registered with a different case' do
+      job_board.register(user_with_email('john@doe.com'))
+
+      expect { job_board.register(user_with_email('JOHN@doe.com')) }.to raise_error(DuplicatedEmailError)
     end
   end
 end
