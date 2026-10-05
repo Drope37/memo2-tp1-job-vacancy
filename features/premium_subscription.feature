@@ -22,7 +22,6 @@ Feature: Premium subscription
 
   Rule: A premium user can create unlimited offers
 
-    @wip
     Scenario: PS3 - A premium user with many offers can create one more
       Given I am logged in as job offerer
       And I have 10 offers in my offers list
