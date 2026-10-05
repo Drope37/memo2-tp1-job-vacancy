@@ -61,3 +61,11 @@ class TagTooManyCharactersError < StandardError
     super
   end
 end
+
+class UnknownPlanError < StandardError
+  DEFAULT_MESSAGE = 'Unknown plan'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
