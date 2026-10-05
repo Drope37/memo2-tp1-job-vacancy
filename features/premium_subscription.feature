@@ -7,7 +7,6 @@ Feature: Premium subscription
   # Deprecated by US3.2 (free plan becomes the default)
   Rule: Every registered user has a premium subscription by default
 
-    @wip
     Scenario: PS1 - A new user has a premium subscription
       Given I register with email "premium@test.com" 
       When I log in with email "premium@test.com"
@@ -15,7 +14,6 @@ Feature: Premium subscription
 
   Rule: The plan is shown in parentheses next to the email
 
-    @wip
     Scenario: PS2 - A logged in user sees the plan next to the email
       Given I am logged in as job offerer
       Then I should see "offerer@test.com (Premium)"

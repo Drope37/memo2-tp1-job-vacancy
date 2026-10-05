@@ -1,7 +1,11 @@
+require_relative 'premium_plan'
+
 class User
   include ActiveModel::Validations
 
   attr_accessor :id, :name, :email, :crypted_password, :updated_on, :created_on
+
+  attr_reader :plan
 
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
 
@@ -18,6 +22,7 @@ class User
                         else
                           Crypto.encrypt(data[:password])
                         end
+    @plan = PremiumPlan.new
     @updated_on = data[:updated_on]
     @created_on = data[:created_on]
   end

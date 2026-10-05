@@ -63,4 +63,10 @@ describe User do
       expect(user).to have_password(password)
     end
   end
+
+  describe 'plan' do
+    it 'should be premium by default' do
+      expect(user.plan.name).to eq 'Premium'
+    end
+  end
 end
