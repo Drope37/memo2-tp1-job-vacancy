@@ -15,8 +15,13 @@ describe TagList do
     expect { described_class.new(%w[ruby python java rust javascript node]) }.to raise_error(TooManyTagsError)
   end
 
-  it 'should keep a repeated tag only one' do
+  it 'should keep a repeated tag only once' do
     tag_list = described_class.new(%w[ruby ruby])
+    expect(tag_list.tags.map(&:name)).to eq %w[ruby]
+  end
+
+  it 'should keep a repeated tag only once regardless of capitalization' do
+    tag_list = described_class.new(%w[ruby RUBY RuBy])
     expect(tag_list.tags.map(&:name)).to eq %w[ruby]
   end
 
