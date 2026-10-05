@@ -15,6 +15,11 @@ describe TagList do
     expect { described_class.new(%w[ruby python java rust javascript node]) }.to raise_error(TooManyTagsError)
   end
 
+  it 'should keep a repeated tag only one' do
+    tag_list = described_class.new(%w[ruby ruby])
+    expect(tag_list.tags.map(&:name)).to eq %w[ruby]
+  end
+
   describe 'empty?' do
     it 'should be true when no tags are provided' do
       tag_list = described_class.new

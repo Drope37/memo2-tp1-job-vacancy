@@ -42,7 +42,7 @@ Feature: Tags
       Then I should see the tags "ruby" for "Programmer vacancy" in my offers list
 
   Rule: Repeated tags are deduplicated
-    @wip
+    
     Scenario: T7 - Repeated tags are shown once
       When I create a new offer with "Programmer vacancy" as the title and "ruby,ruby" as tags
       Then I should see the tags "ruby" for "Programmer vacancy" in my offers list

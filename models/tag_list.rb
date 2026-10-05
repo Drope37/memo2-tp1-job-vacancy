@@ -6,6 +6,7 @@ class TagList
   def initialize(tag_names = [])
     raise TooManyTagsError if tag_names.length > MAX_TAGS
 
+    tag_names = tag_names.uniq
     @tags = []
     tag_names.each do |tag_name|
       @tags << Tag.new(tag_name)
