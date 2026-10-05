@@ -220,4 +220,55 @@ describe JobBoard do
       expect { job_board.register(user_with_email('JOHN@doe.com')) }.to raise_error(DuplicatedEmailError)
     end
   end
+
+  describe 'create_offer' do
+    before(:each) do
+      JobOfferDoubleRepository.storage = []
+      clock_repository.set(Date.new(2026, 10, 15))
+    end
+
+    def create_offers(amount, user)
+      amount.times { job_board.create_offer(job_offer: JobOffer.new(title: 'Offer'), owner: user) }
+    end
+
+    def premium_user
+      user = User.new(name: 'Jane', email: 'jane@doe.com', crypted_password: 'secure_pwd', plan: PremiumPlan.new)
+      user.id = 2
+      user
+    end
+
+    it 'should create the offer on the current date' do
+      offer = JobOffer.new(title: 'Offer')
+
+      job_board.create_offer(job_offer: offer, owner:)
+
+      expect(offer.created_on).to eq Date.new(2026, 10, 15)
+    end
+
+    it 'should let a free user create the third offer of the month' do
+      create_offers(2, owner)
+
+      expect { create_offers(1, owner) }.not_to raise_error
+    end
+
+    it 'should not let a free user create a fourth offer in the same month' do
+      create_offers(3, owner)
+
+      expect { create_offers(1, owner) }.to raise_error(OfferLimitReachedError)
+    end
+
+    it 'should not count the offers created in previous months' do
+      clock_repository.set(Date.new(2026, 9, 20))
+      create_offers(3, owner)
+      clock_repository.set(Date.new(2026, 10, 15))
+
+      expect { create_offers(1, owner) }.not_to raise_error
+    end
+
+    it 'should let a premium user create more offers than the free limit' do
+      create_offers(3, premium_user)
+
+      expect { create_offers(1, premium_user) }.not_to raise_error
+    end
+  end
 end

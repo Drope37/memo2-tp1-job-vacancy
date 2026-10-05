@@ -69,3 +69,9 @@ class UnknownPlanError < StandardError
     super
   end
 end
+
+class OfferLimitReachedError < StandardError
+  def initialize(limit)
+    super("You reached the limit of #{limit} offers per month of your plan")
+  end
+end

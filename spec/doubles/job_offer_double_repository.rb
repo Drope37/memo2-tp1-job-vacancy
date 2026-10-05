@@ -15,6 +15,10 @@ class JobOfferDoubleRepository
     true
   end
 
+  def count_created_by(owner:, since:)
+    self.class.storage.count { |offer| offer.owner.id == owner.id && offer.created_on >= since }
+  end
+
   def destroy(job_offer)
     self.class.storage.reject! { |offer| offer.id == job_offer.id }
     true
