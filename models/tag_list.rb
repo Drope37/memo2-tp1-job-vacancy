@@ -1,3 +1,5 @@
+require_relative 'tag'
+
 class TagList
   attr_accessor :tags
 

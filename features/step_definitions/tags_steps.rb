@@ -26,3 +26,14 @@ end
 Then('I should see a too many characters error message') do
   page.should have_content(TagTooManyCharactersError.new.message)
 end
+
+Given('I have an active {string} offer with {string} as tags') do |title, tags|
+  tag_list = TagList.new(tags.split(','))
+  job_offer = JobOffer.new({ title:, is_active: true }, tag_list)
+  job_offer.owner = UserRepository.new.find_by_email('offerer@test.com')
+  JobOfferRepository.new.save(job_offer)
+end
+
+Then('I should see the tags {string} for {string} in the offers list') do |tags, title|
+  expect(tags_shown_for(title)).to eq tags
+end

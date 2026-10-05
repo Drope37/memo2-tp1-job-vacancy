@@ -56,7 +56,7 @@ Feature: Tags
       Then I should see the tags "ruby,java,python,go,rust" for "Programmer vacancy" in my offers list
 
   Rule: Tags are shown in the list of all offers
-    @wip
+    
     Scenario: T10 - Tags are visible in the offers list
       Given I have an active "Programmer vacancy" offer with "ruby,java" as tags
       When I access the offers list page
