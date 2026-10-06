@@ -83,3 +83,9 @@ class OrgEmailRequiredError < StandardError
     super
   end
 end
+
+class ActiveOffersLimitReachedError < StandardError
+  def initialize(limit)
+    super("You can have at most #{limit} active offers")
+  end
+end

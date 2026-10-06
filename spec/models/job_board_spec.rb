@@ -311,4 +311,54 @@ describe JobBoard do
       expect(updated_offer.tag_list.tags.map(&:name)).to match_array(%w[tag3 tag4])
     end
   end
+
+  describe 'activate_offer' do
+    before(:each) do
+      JobOfferDoubleRepository.storage = []
+    end
+
+    def open_source_owner
+      user = User.new(name: 'Org', email: 'org@doe.org', crypted_password: 'secure_pwd', plan: OpenSourcePlan.new)
+      user.id = 3
+      user
+    end
+
+    def save_offer(user, active:)
+      offer = JobOffer.new(title: 'Offer', user_id: user.id, is_active: active)
+      JobOfferDoubleRepository.new.save(offer)
+      offer
+    end
+
+    it 'should activate an offer of its owner' do
+      offer = save_offer(owner, active: false)
+
+      job_board.activate_offer(offer_id: offer.id, user: owner)
+
+      expect(offer.is_active).to eq true
+    end
+
+    it 'should let an open source user activate the fifth offer' do
+      4.times { save_offer(open_source_owner, active: true) }
+      offer = save_offer(open_source_owner, active: false)
+
+      expect { job_board.activate_offer(offer_id: offer.id, user: open_source_owner) }.not_to raise_error
+    end
+
+    it 'should not let an open source user activate a sixth offer' do
+      5.times { save_offer(open_source_owner, active: true) }
+      offer = save_offer(open_source_owner, active: false)
+
+      expect do
+        job_board.activate_offer(offer_id: offer.id, user: open_source_owner)
+      end.to raise_error(ActiveOffersLimitReachedError)
+    end
+
+    it 'raises an error when the current user is not the owner' do
+      offer = save_offer(owner, active: false)
+
+      expect do
+        job_board.activate_offer(offer_id: offer.id, user: other_owner)
+      end.to raise_error(UnauthorizedOfferAccessError)
+    end
+  end
 end
