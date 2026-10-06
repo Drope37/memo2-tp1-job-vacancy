@@ -228,7 +228,10 @@ describe JobBoard do
     end
 
     def create_offers(amount, user)
-      amount.times { job_board.create_offer(job_offer: JobOffer.new(title: 'Offer'), owner: user) }
+      amount.times do
+        job_board.create_offer(title: 'Offer', location: 'Location', description: 'Description',
+                               tag_names: %w[tag1 tag2], owner: user)
+      end
     end
 
     def premium_user
@@ -237,12 +240,18 @@ describe JobBoard do
       user
     end
 
+    it 'should create the offer correctly with the given title and tags' do
+      job_board.create_offer(title: 'Offer Title', location: '', description: '', tag_names: %w[tag1 tag2], owner:)
+      last_offer = JobOfferDoubleRepository.new.search_by_title('Offer Title').last
+      expect(last_offer).not_to be_nil
+      expect(last_offer.tag_list.tags.map(&:name)).to match_array(%w[tag1 tag2])
+      expect(last_offer.owner).to eq(owner)
+    end
+
     it 'should create the offer on the current date' do
-      offer = JobOffer.new(title: 'Offer')
-
-      job_board.create_offer(job_offer: offer, owner:)
-
-      expect(offer.created_on).to eq Date.new(2026, 10, 15)
+      create_offers(1, owner)
+      last_offer = JobOfferDoubleRepository.new.search_by_title('Offer').last
+      expect(last_offer.created_on).to eq Date.new(2026, 10, 15)
     end
 
     it 'should let a free user create the third offer of the month' do
@@ -269,6 +278,27 @@ describe JobBoard do
       create_offers(3, premium_user)
 
       expect { create_offers(1, premium_user) }.not_to raise_error
+    end
+  end
+
+  describe 'update_offer' do
+    before(:each) do
+      JobOfferDoubleRepository.storage = []
+      clock_repository.set(Date.new(2026, 10, 15))
+    end
+
+    let(:an_offer) do
+      job_board.create_offer(title: 'Offer Title', location: '', description: '', tag_names: %w[tag1 tag2],
+                             owner:)
+      JobOfferDoubleRepository.new.search_by_title('Offer Title').last
+    end
+
+    it 'should update the offer correctly with the given title and tags' do
+      job_board.update_offer(job_offer: an_offer, title: 'Updated Title', location: '', description: '',
+                             tag_names: %w[tag3 tag4])
+      updated_offer = JobOfferDoubleRepository.new.search_by_title('Updated Title').last
+      expect(updated_offer).not_to be_nil
+      expect(updated_offer.tag_list.tags.map(&:name)).to match_array(%w[tag3 tag4])
     end
   end
 end

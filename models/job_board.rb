@@ -14,11 +14,19 @@ class JobBoard
     @user_repository.save(user)
   end
 
-  def create_offer(job_offer:, owner:)
+  def create_offer(title:, location:, description:, tag_names:, owner:)
     today = @clock_repository.current_date
     owner.plan.verify_offer_limit(offers_created_in_month_of(today, owner))
+    tag_list = TagList.new(tag_names)
+    job_offer = JobOffer.new({ title:, location:, description: }, tag_list)
     job_offer.owner = owner
     job_offer.created_on = today
+    @job_offer_repository.save(job_offer)
+  end
+
+  def update_offer(job_offer:, title:, location:, description:, tag_names:)
+    tag_list = TagList.new(tag_names)
+    job_offer.update_attributes(title:, location:, description:, tag_list:)
     @job_offer_repository.save(job_offer)
   end
 

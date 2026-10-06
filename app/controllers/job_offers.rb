@@ -66,9 +66,9 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :create do
-    tag_list = TagList.new(job_offer_params[:tags].split(','))
-    job_offer = JobOffer.new(job_offer_params, tag_list)
-    if build_job_board.create_offer(job_offer:, owner: current_user)
+    if build_job_board.create_offer(title: job_offer_params[:title], location: job_offer_params[:location],
+                                    description: job_offer_params[:description],
+                                    tag_names: job_offer_params[:tags].split(','), owner: current_user)
       flash[:success] = 'Offer created'
       redirect '/job_offers/my'
     end
@@ -84,11 +84,11 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :update, with: :offer_id do
-    tag_list = TagList.new(job_offer_params[:tags].split(','))
-    @job_offer = JobOffer.new(job_offer_params.merge(id: params[:offer_id]), tag_list)
-    @job_offer.owner = current_user
-
-    if JobOfferRepository.new.save(@job_offer)
+    job_offer = build_job_board.find_offer_for_edit(offer_id: params[:offer_id], user: current_user)
+    if build_job_board.update_offer(job_offer:, title: job_offer_params[:title],
+                                    location: job_offer_params[:location],
+                                    description: job_offer_params[:description],
+                                    tag_names: job_offer_params[:tags].split(','))
       flash[:success] = 'Offer updated'
       redirect '/job_offers/my'
     end
@@ -97,6 +97,9 @@ JobVacancy::App.controllers :job_offers do
     @job_offer = JobOfferForm.from(job_offer)
     flash.now[:error] = e.message
     render 'job_offers/edit'
+  rescue InexistentOfferError, UnauthorizedOfferAccessError => e
+    flash[:error] = e.message
+    redirect '/job_offers/my'
   rescue ActiveModel::ValidationError => e
     job_offer = build_job_board.find_offer_for_edit(offer_id: params[:offer_id], user: current_user)
     @job_offer = JobOfferForm.from(job_offer)
