@@ -35,6 +35,10 @@ class JobOfferRepository < BaseRepository
     dataset.where(user_id: owner.id).where(Sequel[:created_on] >= since).count
   end
 
+  def count_active_by(owner:)
+    dataset.where(user_id: owner.id).where(is_active: true).count
+  end
+
   protected
 
   def load_object(a_record)
