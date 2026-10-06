@@ -44,4 +44,20 @@ describe JobOffer do
       expect(job_offer.tag_list).to eq tag_list
     end
   end
+
+  describe 'update_attributes' do
+    let(:tag_list) { TagList.new(%w[ruby python]) }
+    let(:job_offer) do
+      described_class.new({ title: 'a title', location: 'a location', description: 'a description' }, tag_list)
+    end
+
+    it 'should update the attributes of the job offer' do
+      job_offer.update_attributes(title: 'new title', location: 'new location', description: 'new description',
+                                  tag_list:)
+
+      expect(job_offer.title).to eq('new title')
+      expect(job_offer.location).to eq('new location')
+      expect(job_offer.description).to eq('new description')
+    end
+  end
 end

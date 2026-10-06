@@ -23,4 +23,8 @@ class JobOfferDoubleRepository
     self.class.storage.reject! { |offer| offer.id == job_offer.id }
     true
   end
+
+  def search_by_title(title)
+    self.class.storage.select { |offer| offer.title.downcase.include?(title.downcase) }
+  end
 end
