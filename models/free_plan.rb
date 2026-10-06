@@ -1,6 +1,7 @@
+require_relative 'plan'
 require_relative '../errors/errors'
 
-class FreePlan
+class FreePlan < Plan
   MAX_OFFERS_PER_MONTH = 3
 
   def name

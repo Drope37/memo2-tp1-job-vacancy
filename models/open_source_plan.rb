@@ -1,11 +1,7 @@
-require_relative '../errors/errors'
+require_relative 'plan'
 
-class OpenSourcePlan
+class OpenSourcePlan < Plan
   def name
     'Open Source'
-  end
-
-  def verify_offer_limit(_offers_created_this_month)
-    # No limit for OpenSource plan
   end
 end

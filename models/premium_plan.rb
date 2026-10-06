@@ -1,7 +1,7 @@
-class PremiumPlan
+require_relative 'plan'
+
+class PremiumPlan < Plan
   def name
     'Premium'
   end
-
-  def verify_offer_limit(_offers_created_this_month); end
 end
