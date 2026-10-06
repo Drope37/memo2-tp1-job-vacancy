@@ -68,10 +68,26 @@ And(/^I delete it$/) do
   click_button('Delete')
 end
 
-Given('I have {int} offers in my offers list') do |amount|
+def create_offers(amount, on:)
   amount.times do |number|
-    offer = JobOffer.new(title: "Offer #{number}", location: 'a nice job', description: 'a nice job')
+    offer = JobOffer.new(title: "Offer #{number}", location: 'a nice job', description: 'a nice job', created_on: on)
     offer.owner = @offerer
     JobOfferRepository.new.save(offer)
   end
+end
+
+Given('I have {int} offers in my offers list') do |amount|
+  create_offers(amount, on: ClockRepository.new.current_date)
+end
+
+Given('I created {int} offers this month') do |amount|
+  create_offers(amount, on: ClockRepository.new.current_date)
+end
+
+Given('I created {int} offers on {string}') do |amount, date|
+  create_offers(amount, on: Date.parse(date))
+end
+
+Then('I should see {int} offers in my offers list') do |amount|
+  expect(page).to have_xpath('//table//tr[td]', count: amount)
 end
