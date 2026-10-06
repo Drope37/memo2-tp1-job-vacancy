@@ -10,13 +10,11 @@ Feature: Open Source subscription
       When I log in with email "opensource@test.org"
       Then I should see "opensource@test.org (Open Source)"
 
-    @wip
     Scenario: OSS2 - Cannot register with a non .org email choosing the Open Source plan
       When I register with email "john@test.com" and plan "Open Source"
       Then I should see "The Open Source plan requires a .org email"
 
   Rule: An Open Source user can create unlimited offers
-    
     
     Scenario: OSS3 - An Open Source user with many offers can create one more
       Given I am logged in as a "Open Source" job offerer

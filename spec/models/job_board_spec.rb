@@ -219,6 +219,16 @@ describe JobBoard do
 
       expect { job_board.register(user_with_email('JOHN@doe.com')) }.to raise_error(DuplicatedEmailError)
     end
+
+    it 'should reject an oper source user whose email is not a .org email' do
+      user = User.new(name: 'Test', email: 'test@test.com', crypted_password: 'secure_pwd', plan: OpenSourcePlan.new)
+      expect { job_board.register(user) }.to raise_error(OrgEmailRequiredError)
+    end
+
+    it 'should register an open source user whose email is a .org email' do
+      user = User.new(name: 'Test', email: 'test@test.org', crypted_password: 'secure_pwd', plan: OpenSourcePlan.new)
+      expect { job_board.register(user) }.not_to raise_error
+    end
   end
 
   describe 'create_offer' do

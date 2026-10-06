@@ -20,7 +20,7 @@ JobVacancy::App.controllers :users do
       flash.now[:error] = 'Passwords do not match'
       render 'users/new'
     end
-  rescue DuplicatedEmailError => e
+  rescue DuplicatedEmailError, OrgEmailRequiredError => e
     @registration_form = @registration_form.without_email
     flash.now[:error] = e.message
     render 'users/new'

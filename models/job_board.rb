@@ -11,6 +11,8 @@ class JobBoard
   def register(user)
     raise DuplicatedEmailError if @user_repository.exists_with_email?(user.email)
 
+    user.plan.valid_email?(user.email)
+
     @user_repository.save(user)
   end
 

@@ -75,3 +75,11 @@ class OfferLimitReachedError < StandardError
     super("You reached the limit of #{limit} offers per month of your plan")
   end
 end
+
+class OrgEmailRequiredError < StandardError
+  DEFAULT_MESSAGE = 'The Open Source plan requires a .org email'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
