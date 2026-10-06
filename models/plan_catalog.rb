@@ -1,9 +1,10 @@
 require_relative 'free_plan'
 require_relative 'premium_plan'
+require_relative 'open_source_plan'
 require_relative '../errors/errors'
 
 class PlanCatalog
-  PLANS = [FreePlan.new, PremiumPlan.new].freeze
+  PLANS = [FreePlan.new, PremiumPlan.new, OpenSourcePlan.new].freeze
 
   def self.default
     FreePlan.new

@@ -15,6 +15,6 @@ describe PlanCatalog do
   end
 
   it 'should list the names of the plans' do
-    expect(described_class.names).to eq %w[Free Premium]
+    expect(described_class.names).to eq ['Free', 'Premium', 'Open Source']
   end
 end

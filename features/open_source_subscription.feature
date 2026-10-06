@@ -4,8 +4,7 @@ Feature: Open Source subscription
   I want to have an Open Source subscription
 
   Rule: Only .org emails can register with the Open Source plan
-
-    @wip
+    
     Scenario: OSS1 - Register with a .org email choosing the Open Source plan
       Given I register with email "opensource@test.org" and plan "Open Source"
       When I log in with email "opensource@test.org"
@@ -18,7 +17,7 @@ Feature: Open Source subscription
 
   Rule: An Open Source user can create unlimited offers
     
-    @wip
+    
     Scenario: OSS3 - An Open Source user with many offers can create one more
       Given I am logged in as a "Open Source" job offerer
       And I have 10 offers in my offers list
