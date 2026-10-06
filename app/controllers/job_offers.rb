@@ -68,12 +68,11 @@ JobVacancy::App.controllers :job_offers do
   post :create do
     tag_list = TagList.new(job_offer_params[:tags].split(','))
     job_offer = JobOffer.new(job_offer_params, tag_list)
-    job_offer.owner = current_user
-    if JobOfferRepository.new.save(job_offer)
+    if build_job_board.create_offer(job_offer:, owner: current_user)
       flash[:success] = 'Offer created'
       redirect '/job_offers/my'
     end
-  rescue TooManyTagsError, TagTooManyCharactersError => e
+  rescue TooManyTagsError, TagTooManyCharactersError, OfferLimitReachedError => e
     @job_offer = JobOfferForm.new
     flash.now[:error] = e.message
     render 'job_offers/new'

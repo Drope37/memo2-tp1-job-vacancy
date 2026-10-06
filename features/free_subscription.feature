@@ -30,21 +30,18 @@ Feature: Free subscription
       Given I am logged in as a "Free" job offerer
       And today is "2026-10-15"
 
-    @wip
     Scenario: FS5 - A free user can create the third offer of the month
       Given I created 2 offers this month
       When I create a new offer with "Programmer vacancy" as the title
       Then I should see a offer created confirmation message
       And I should see "Programmer vacancy" in my offers list
 
-    @wip
     Scenario: FS6 - A free user cannot create a fourth offer in the same month
       Given I created 3 offers this month
       When I create a new offer with "Programmer vacancy" as the title
       Then I should see "You reached the limit of 3 offers per month of your plan"
       And I should not see "Programmer vacancy" in my offers list
 
-    @wip
     Scenario: FS7 - Offers created in previous months do not count
       Given I created 3 offers on "2026-09-20"
       When I create a new offer with "Programmer vacancy" as the title
@@ -53,7 +50,6 @@ Feature: Free subscription
 
   Rule: Users that already exceed the limit keep their offers
 
-    @wip
     Scenario: FS8 - Existing offers over the limit are kept
       Given I am logged in as a "Free" job offerer
       And today is "2026-10-15"
