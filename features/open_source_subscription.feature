@@ -29,14 +29,12 @@ Feature: Open Source subscription
       Given I am logged in as a "Open Source" job offerer
       And I have an inactive "Programmer vacancy" offer in my offers list
 
-    @wip
     Scenario: OSS4 - An Open Source user can activate the fifth offer
       Given I have 4 active offers in my offers list
       When I activate the "Programmer vacancy" offer
       Then I should see "Offer activated"
       And the "Programmer vacancy" offer should be active
 
-    @wip
     Scenario: OSS5 - An Open Source user cannot activate a sixth offer
       Given I have 5 active offers in my offers list
       When I activate the "Programmer vacancy" offer

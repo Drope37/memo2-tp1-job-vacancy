@@ -109,14 +109,11 @@ JobVacancy::App.controllers :job_offers do
   end
 
   put :activate, with: :offer_id do
-    @job_offer = JobOfferRepository.new.find(params[:offer_id])
-    @job_offer.activate
-    if JobOfferRepository.new.save(@job_offer)
-      flash[:success] = 'Offer activated'
-    else
-      flash.now[:error] = 'Operation failed'
-    end
-
+    build_job_board.activate_offer(offer_id: params[:offer_id], user: current_user)
+    flash[:success] = 'Offer activated'
+    redirect '/job_offers/my'
+  rescue InexistentOfferError, UnauthorizedOfferAccessError, ActiveOffersLimitReachedError => e
+    flash[:error] = e.message
     redirect '/job_offers/my'
   end
 
