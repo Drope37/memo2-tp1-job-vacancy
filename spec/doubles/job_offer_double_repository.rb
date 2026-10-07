@@ -27,4 +27,8 @@ class JobOfferDoubleRepository
   def search_by_title(title)
     self.class.storage.select { |offer| offer.title.downcase.include?(title.downcase) }
   end
+
+  def count_active_by(owner:)
+    self.class.storage.count { |offer| offer.owned_by?(owner) && offer.is_active }
+  end
 end

@@ -43,7 +43,7 @@ When('I access the registration page') do
 end
 
 Given('I am logged in as a {string} job offerer') do |plan_name|
-  @offerer = User.new(name: DEFAULT_NAME, email: 'subscriber@test.com', password: DEFAULT_PASSWORD,
+  @offerer = User.new(name: DEFAULT_NAME, email: 'subscriber@test.org', password: DEFAULT_PASSWORD,
                       plan: PlanCatalog.named(plan_name))
   UserRepository.new.save(@offerer)
   log_in(@offerer.email)

@@ -81,4 +81,26 @@ describe JobOfferRepository do
 
     expect(repository.find(offer.id).created_on).to eq Date.new(2026, 10, 15)
   end
+
+  describe 'count_active_by' do
+    def save_offer(is_active:, user: owner)
+      repository.save(JobOffer.new(title: 'a title', is_active:, user_id: user.id))
+    end
+
+    it 'should count the active offers of an owner' do
+      save_offer(is_active: true)
+      save_offer(is_active: false)
+      save_offer(is_active: true)
+
+      expect(repository.count_active_by(owner:)).to eq 2
+    end
+
+    it 'should not count the offers of other owners' do
+      other = User.new(name: 'Jane', email: 'jane@doe.com', crypted_password: 'secure_pwd')
+      UserRepository.new.save(other)
+      save_offer(is_active: true, user: other)
+
+      expect(repository.count_active_by(owner:)).to eq 0
+    end
+  end
 end

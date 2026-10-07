@@ -11,6 +11,8 @@ class JobBoard
   def register(user)
     raise DuplicatedEmailError if @user_repository.exists_with_email?(user.email)
 
+    user.plan.valid_email?(user.email)
+
     @user_repository.save(user)
   end
 
@@ -27,6 +29,13 @@ class JobBoard
   def update_offer(job_offer:, title:, location:, description:, tag_names:)
     tag_list = TagList.new(tag_names)
     job_offer.update_attributes(title:, location:, description:, tag_list:)
+    @job_offer_repository.save(job_offer)
+  end
+
+  def activate_offer(offer_id:, user:)
+    job_offer = find_owned_offer(offer_id:, user:)
+    user.plan.verify_active_offers_limit(@job_offer_repository.count_active_by(owner: user))
+    job_offer.activate
     @job_offer_repository.save(job_offer)
   end
 

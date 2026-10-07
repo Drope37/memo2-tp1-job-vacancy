@@ -1,12 +1,10 @@
-@wip
-
 Feature: Open Source subscription
   In order to use the application at no cost
   As a non-profit organization
   I want to have an Open Source subscription
 
   Rule: Only .org emails can register with the Open Source plan
-
+    
     Scenario: OSS1 - Register with a .org email choosing the Open Source plan
       Given I register with email "opensource@test.org" and plan "Open Source"
       When I log in with email "opensource@test.org"
@@ -17,7 +15,7 @@ Feature: Open Source subscription
       Then I should see "The Open Source plan requires a .org email"
 
   Rule: An Open Source user can create unlimited offers
-
+    
     Scenario: OSS3 - An Open Source user with many offers can create one more
       Given I am logged in as a "Open Source" job offerer
       And I have 10 offers in my offers list
