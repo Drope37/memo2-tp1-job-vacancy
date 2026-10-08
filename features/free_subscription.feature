@@ -1,5 +1,3 @@
-@wip
-
 Feature: Free subscription
   In order to use the application at no cost
   As a job offerer
@@ -26,7 +24,7 @@ Feature: Free subscription
       When I log in with email "premium@test.com"
       Then I should see "premium@test.com (Premium)"
 
-  Rule: A free user can create up to 3 offers per month
+  Rule: A free user can create up to 3 offers per calendar month
 
     Background:
       Given I am logged in as a "Free" job offerer
@@ -44,7 +42,6 @@ Feature: Free subscription
       Then I should see "You reached the limit of 3 offers per month of your plan"
       And I should not see "Programmer vacancy" in my offers list
 
-    # Pending PO confirmation
     Scenario: FS7 - Offers created in previous months do not count
       Given I created 3 offers on "2026-09-20"
       When I create a new offer with "Programmer vacancy" as the title

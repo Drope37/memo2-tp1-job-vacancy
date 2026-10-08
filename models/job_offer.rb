@@ -22,6 +22,14 @@ class JobOffer
     validate!
   end
 
+  def update_attributes(title:, location:, description:, tag_list:)
+    @title = title
+    @location = location
+    @description = description
+    @tag_list = tag_list
+    validate!
+  end
+
   def owner
     user
   end

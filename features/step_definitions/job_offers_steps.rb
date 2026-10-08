@@ -9,10 +9,8 @@ When(/^I browse the default page$/) do
 end
 
 Given(/^I am logged in as job offerer$/) do
-  visit '/login'
-  fill_in('user[email]', with: 'offerer@test.com')
-  fill_in('user[password]', with: 'Passw0rd!')
-  click_button('Login')
+  @offerer = UserRepository.new.find_by_email('offerer@test.com')
+  log_in(@offerer.email)
   page.should have_content('offerer@test.com')
 end
 
@@ -70,11 +68,56 @@ And(/^I delete it$/) do
   click_button('Delete')
 end
 
-Given('I have {int} offers in my offers list') do |amount|
-  owner = UserRepository.new.find_by_email('offerer@test.com')
+def create_offers(amount, on:, active: false)
   amount.times do |number|
-    offer = JobOffer.new(title: "Offer #{number}", location: 'a nice job', description: 'a nice job')
-    offer.owner = owner
+    offer = JobOffer.new(title: "Offer #{number}", location: 'a nice job', description: 'a nice job',
+                         created_on: on, is_active: active)
+    offer.owner = @offerer
     JobOfferRepository.new.save(offer)
   end
+end
+
+Given('I have {int} offers in my offers list') do |amount|
+  create_offers(amount, on: ClockRepository.new.current_date)
+end
+
+Given('I created {int} offers this month') do |amount|
+  create_offers(amount, on: ClockRepository.new.current_date)
+end
+
+Given('I created {int} offers on {string}') do |amount, date|
+  create_offers(amount, on: Date.parse(date))
+end
+
+Then('I should see {int} offers in my offers list') do |amount|
+  expect(page).to have_xpath('//table//tr[td]', count: amount)
+end
+
+def offer_row(title)
+  find(:xpath, "//tr[td[contains(normalize-space(.), '#{title}')]]")
+end
+
+Given('I have {int} active offers in my offers list') do |amount|
+  create_offers(amount, on: ClockRepository.new.current_date, active: true)
+end
+
+Given('I have an inactive {string} offer in my offers list') do |title|
+  offer = JobOffer.new(title:, location: 'a nice job', description: 'a nice job')
+  offer.owner = @offerer
+  JobOfferRepository.new.save(offer)
+end
+
+When('I activate the {string} offer') do |title|
+  visit '/job_offers/my'
+  within(offer_row(title)) { click_button('Activate') }
+end
+
+Then('the {string} offer should be active') do |title|
+  visit '/job_offers/my'
+  expect(offer_row(title)).not_to have_button('Activate')
+end
+
+Then('the {string} offer should not be active') do |title|
+  visit '/job_offers/my'
+  expect(offer_row(title)).to have_button('Activate')
 end

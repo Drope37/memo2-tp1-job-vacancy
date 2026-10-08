@@ -50,4 +50,57 @@ describe JobOfferRepository do
     saved_offer = repository.find(job_offer.id)
     expect(saved_offer.tag_list.tags.map(&:name)).to match_array(%w[ruby java python])
   end
+
+  describe 'count_created_by' do
+    def save_offer(created_on:, user: owner)
+      repository.save(JobOffer.new(title: 'a title', created_on:, user_id: user.id))
+    end
+
+    it 'should count the offers created by an owner since a date' do
+      save_offer(created_on: Date.new(2026, 9, 30))
+      save_offer(created_on: Date.new(2026, 10, 1))
+      save_offer(created_on: Date.new(2026, 10, 15))
+
+      expect(repository.count_created_by(owner:, since: Date.new(2026, 10, 1))).to eq 2
+    end
+
+    it 'should not count the offers of other owners' do
+      other = User.new(name: 'Jane', email: 'jane@doe.com', crypted_password: 'secure_pwd')
+      UserRepository.new.save(other)
+      save_offer(created_on: Date.new(2026, 10, 15), user: other)
+
+      expect(repository.count_created_by(owner:, since: Date.new(2026, 10, 1))).to eq 0
+    end
+  end
+
+  it 'should keep the creation date when an offer is updated' do
+    offer = JobOffer.new(title: 'a title', created_on: Date.new(2026, 10, 15), user_id: owner.id)
+    repository.save(offer)
+
+    repository.save(JobOffer.new(id: offer.id, title: 'a new title', user_id: owner.id))
+
+    expect(repository.find(offer.id).created_on).to eq Date.new(2026, 10, 15)
+  end
+
+  describe 'count_active_by' do
+    def save_offer(is_active:, user: owner)
+      repository.save(JobOffer.new(title: 'a title', is_active:, user_id: user.id))
+    end
+
+    it 'should count the active offers of an owner' do
+      save_offer(is_active: true)
+      save_offer(is_active: false)
+      save_offer(is_active: true)
+
+      expect(repository.count_active_by(owner:)).to eq 2
+    end
+
+    it 'should not count the offers of other owners' do
+      other = User.new(name: 'Jane', email: 'jane@doe.com', crypted_password: 'secure_pwd')
+      UserRepository.new.save(other)
+      save_offer(is_active: true, user: other)
+
+      expect(repository.count_active_by(owner:)).to eq 0
+    end
+  end
 end

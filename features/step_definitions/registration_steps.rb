@@ -1,13 +1,21 @@
 DEFAULT_NAME = 'John'.freeze
 DEFAULT_PASSWORD = 'Passw0rd!'.freeze
 
-def register(email:, name: DEFAULT_NAME, password: DEFAULT_PASSWORD, confirmation: DEFAULT_PASSWORD)
+def register(email:, name: DEFAULT_NAME, password: DEFAULT_PASSWORD, confirmation: DEFAULT_PASSWORD, plan: nil)
   visit '/register'
   fill_in('registration_form[name]', with: name)
   fill_in('registration_form[email]', with: email)
   fill_in('registration_form[password]', with: password)
   fill_in('registration_form[password_confirmation]', with: confirmation)
+  select(plan, from: 'registration_form[plan]') if plan
   click_button('Create')
+end
+
+def log_in(email)
+  visit '/login'
+  fill_in('user[email]', with: email)
+  fill_in('user[password]', with: DEFAULT_PASSWORD)
+  click_button('Login')
 end
 
 Given('a user is registered with email {string}') do |email|
@@ -23,10 +31,26 @@ When('I register with name {string}, email {string}, password {string} and confi
 end
 
 When('I log in with email {string}') do |email|
-  visit '/login'
-  fill_in('user[email]', with: email)
-  fill_in('user[password]', with: DEFAULT_PASSWORD)
-  click_button('Login')
+  log_in(email)
+end
+
+When('I register with email {string} and plan {string}') do |email, plan|
+  register(email:, plan:)
+end
+
+When('I access the registration page') do
+  visit '/register'
+end
+
+Given('I am logged in as a {string} job offerer') do |plan_name|
+  @offerer = User.new(name: DEFAULT_NAME, email: 'subscriber@test.org', password: DEFAULT_PASSWORD,
+                      plan: PlanCatalog.named(plan_name))
+  UserRepository.new.save(@offerer)
+  log_in(@offerer.email)
+end
+
+Then('the plan {string} should be selected') do |plan|
+  expect(page).to have_select('registration_form[plan]', selected: plan)
 end
 
 Then('I should see {string}') do |text|

@@ -65,7 +65,13 @@ describe User do
   end
 
   describe 'plan' do
-    it 'should be premium by default' do
+    it 'should be free by default' do
+      expect(user.plan.name).to eq 'Free'
+    end
+
+    it 'should be the given plan' do
+      user = described_class.new(name: 'John Doe', plan: PremiumPlan.new)
+
       expect(user.plan.name).to eq 'Premium'
     end
   end

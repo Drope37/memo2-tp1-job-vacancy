@@ -11,7 +11,32 @@ class JobBoard
   def register(user)
     raise DuplicatedEmailError if @user_repository.exists_with_email?(user.email)
 
+    user.plan.valid_email?(user.email)
+
     @user_repository.save(user)
+  end
+
+  def create_offer(title:, location:, description:, tag_names:, owner:)
+    today = @clock_repository.current_date
+    owner.plan.verify_offer_limit(offers_created_in_month_of(today, owner))
+    tag_list = TagList.new(tag_names)
+    job_offer = JobOffer.new({ title:, location:, description: }, tag_list)
+    job_offer.owner = owner
+    job_offer.created_on = today
+    @job_offer_repository.save(job_offer)
+  end
+
+  def update_offer(job_offer:, title:, location:, description:, tag_names:)
+    tag_list = TagList.new(tag_names)
+    job_offer.update_attributes(title:, location:, description:, tag_list:)
+    @job_offer_repository.save(job_offer)
+  end
+
+  def activate_offer(offer_id:, user:)
+    job_offer = find_owned_offer(offer_id:, user:)
+    user.plan.verify_active_offers_limit(@job_offer_repository.count_active_by(owner: user))
+    job_offer.activate
+    @job_offer_repository.save(job_offer)
   end
 
   def apply_to_offer(email:, offer_id:, applicant_name:, applicant_surname:, applicant_birth_date:)
@@ -62,6 +87,10 @@ class JobBoard
     raise UnauthorizedOfferAccessError unless job_offer.owned_by?(user)
 
     job_offer
+  end
+
+  def offers_created_in_month_of(date, owner)
+    @job_offer_repository.count_created_by(owner:, since: Date.new(date.year, date.month, 1))
   end
 
   # NOTE: calling the framework's mailer directly here breaks hexagonal architecture

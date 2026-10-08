@@ -8,6 +8,8 @@
   <%= f.password_field :password, value: @registration_form.password %>
   <%= f.label :password_confirmation %>
   <%= f.password_field :password_confirmation, value: @registration_form.password_confirmation %>
+  <%= f.label :plan %>
+  <%= f.select :plan, options: PlanCatalog.names %>
   <br/>
   <%= f.submit "Create", :class => "btn btn-primary" %>
 <% end %>
