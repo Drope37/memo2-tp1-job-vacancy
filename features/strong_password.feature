@@ -11,7 +11,6 @@ Feature: Strong password
 
   Rule: The password needs at least 8 characters, an uppercase letter, a lowercase letter and a special character
 
-    @wip
     Scenario: SP2 - Register with a strong password of exactly 8 characters
       When I register with password "Abcdefg!"
       Then I should see "User created"
