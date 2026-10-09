@@ -43,7 +43,6 @@ Feature: Strong password
 
   Rule: Valid fields are kept and the weak password is cleared
 
-    @wip
     Scenario: SP9 - Name and email are kept after a weak password
       When I register with name "John", email "strong@test.com", password "abc" and confirmation "abc"
       Then the name field should contain "John"
