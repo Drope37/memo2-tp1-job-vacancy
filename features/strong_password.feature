@@ -27,12 +27,10 @@ Feature: Strong password
       When I register with password "ABCDEFG!"
       Then I should see an error message due to not strong password
 
-    @wip
     Scenario: SP6 - Cannot register with a password without a special character
       When I register with password "Abcdefgh"
       Then I should see an error message due to not strong password
 
-    @wip
     Scenario: SP7 - A character that is not in the special characters list does not count
       When I register with password "Abcdefg@"
       Then I should see an error message due to not strong password

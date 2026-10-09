@@ -42,5 +42,6 @@ class User
   def valid_password(password)
     raise WeakPasswordError unless password.length >= MIN_PASSWORD_LENGHT
     raise WeakPasswordError unless password.match?(/\A(?=.*[A-Z])(?=.*[a-z])/)
+    raise WeakPasswordError unless password.match?(%r{[¿?¡!#%/()=]})
   end
 end
