@@ -10,6 +10,13 @@ describe User do
     it { is_expected.to respond_to(:email) }
   end
 
+  it 'should raise an error when password is shorter than 8 characters' do
+    expect do
+      described_class.new(name: 'John Doe', email: 'john.doe@someplace', password: 'short',
+                          password_confirmation: 'short', plan: FreePlan.new)
+    end.to raise_error(WeakPasswordError)
+  end
+
   describe 'valid?' do
     it 'should be false when name is blank' do
       user = described_class.new(email: 'john.doe@someplace.com',

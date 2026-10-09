@@ -15,7 +15,6 @@ Feature: Strong password
       When I register with password "Abcdefg!"
       Then I should see "User created"
 
-    @wip
     Scenario: SP3 - Cannot register with a password of 7 characters
       When I register with password "Abcdef!"
       Then I should see an error message due to not strong password

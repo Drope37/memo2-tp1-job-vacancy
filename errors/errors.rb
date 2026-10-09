@@ -95,3 +95,11 @@ class ActiveOffersLimitReachedError < StandardError
     super("You can have at most #{limit} active offers")
   end
 end
+
+class WeakPasswordError < StandardError
+  DEFAULT_MESSAGE = 'Password is not strong enough'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end
