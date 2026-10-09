@@ -19,7 +19,6 @@ Feature: Strong password
       When I register with password "Abcdef!"
       Then I should see an error message due to not strong password
 
-    @wip
     Scenario: SP4 - Cannot register with a password without an uppercase letter
       When I register with password "abcdefg!"
       Then I should see an error message due to not strong password

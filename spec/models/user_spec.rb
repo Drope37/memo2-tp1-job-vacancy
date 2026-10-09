@@ -17,6 +17,13 @@ describe User do
     end.to raise_error(WeakPasswordError)
   end
 
+  it 'should raise an error when password has no uppercase letter' do
+    expect do
+      described_class.new(name: 'John Doe', email: 'john.doe@someplace', password: 'password',
+                          password_confirmation: 'password', plan: FreePlan.new)
+    end.to raise_error(WeakPasswordError)
+  end
+
   describe 'valid?' do
     it 'should be false when name is blank' do
       user = described_class.new(email: 'john.doe@someplace.com',
@@ -55,7 +62,7 @@ describe User do
   end
 
   describe 'has password?' do
-    let(:password) { 'password' }
+    let(:password) { 'Password!' }
     let(:user) do
       described_class.new(password:,
                           email: 'john.doe@someplace.com',
@@ -66,7 +73,7 @@ describe User do
       expect(user).not_to have_password('invalid')
     end
 
-    it 'should return true when password do  match' do
+    it 'should return true when password do match' do
       expect(user).to have_password(password)
     end
   end

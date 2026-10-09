@@ -203,39 +203,39 @@ describe JobBoard do
     end
 
     it 'should register a user whose email is not registered' do
-      job_board.register(name: 'John', email: 'john@doe.com', password: 'secure_pwd', plan: 'Free')
+      job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!', plan: 'Free')
 
       expect(UserDoubleRepository.new.exists_with_email?('john@doe.com')).to eq true
     end
 
     it 'should reject a user whose email is already registered' do
-      job_board.register(name: 'John', email: 'john@doe.com', password: 'secure_pwd', plan: 'Free')
+      job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!', plan: 'Free')
 
       expect do
-        job_board.register(name: 'John', email: 'john@doe.com', password: 'secure_pwd',
+        job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!',
                            plan: 'Free')
       end.to raise_error(DuplicatedEmailError)
     end
 
     it 'should reject a user whose email is registered with a different case' do
-      job_board.register(name: 'John', email: 'john@doe.com', password: 'secure_pwd', plan: 'Free')
+      job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!', plan: 'Free')
 
       expect do
-        job_board.register(name: 'John', email: 'JOHN@doe.com', password: 'secure_pwd',
+        job_board.register(name: 'John', email: 'JOHN@doe.com', password: 'Password!',
                            plan: 'Free')
       end.to raise_error(DuplicatedEmailError)
     end
 
     it 'should reject an oper source user whose email is not a .org email' do
       expect do
-        job_board.register(name: 'Test', email: 'test@test.com', password: 'secure_pwd',
+        job_board.register(name: 'Test', email: 'test@test.com', password: 'Password!',
                            plan: 'Open Source')
       end.to raise_error(OrgEmailRequiredError)
     end
 
     it 'should register an open source user whose email is a .org email' do
       expect do
-        job_board.register(name: 'Test', email: 'test@test.org', password: 'secure_pwd',
+        job_board.register(name: 'Test', email: 'test@test.org', password: 'Password!',
                            plan: 'Open Source')
       end.not_to raise_error
     end
