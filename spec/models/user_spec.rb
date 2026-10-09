@@ -19,8 +19,15 @@ describe User do
 
   it 'should raise an error when password has no uppercase letter' do
     expect do
-      described_class.new(name: 'John Doe', email: 'john.doe@someplace', password: 'password',
+      described_class.new(name: 'John Doe', email: 'john.doe@someplace', password: 'password!',
                           password_confirmation: 'password', plan: FreePlan.new)
+    end.to raise_error(WeakPasswordError)
+  end
+
+  it 'should raise an error when password has no lowercase letter' do
+    expect do
+      described_class.new(name: 'John Doe', email: 'john.doe@someplace', password: 'PASSWORD!',
+                          password_confirmation: 'PASSWORD!', plan: FreePlan.new)
     end.to raise_error(WeakPasswordError)
   end
 

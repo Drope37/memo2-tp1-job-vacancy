@@ -23,7 +23,6 @@ Feature: Strong password
       When I register with password "abcdefg!"
       Then I should see an error message due to not strong password
 
-    @wip
     Scenario: SP5 - Cannot register with a password without a lowercase letter
       When I register with password "ABCDEFG!"
       Then I should see an error message due to not strong password
