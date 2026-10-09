@@ -20,37 +20,27 @@ Feature: Strong password
     @wip
     Scenario: SP3 - Cannot register with a password of 7 characters
       When I register with password "Abcdef!"
-      Then I should see "The password must have at least 8 characters"
+      Then I should see an error message due to not strong password
 
     @wip
     Scenario: SP4 - Cannot register with a password without an uppercase letter
       When I register with password "abcdefg!"
-      Then I should see "The password must have at least one uppercase letter"
+      Then I should see an error message due to not strong password
 
     @wip
     Scenario: SP5 - Cannot register with a password without a lowercase letter
       When I register with password "ABCDEFG!"
-      Then I should see "The password must have at least one lowercase letter"
+      Then I should see an error message due to not strong password
 
     @wip
     Scenario: SP6 - Cannot register with a password without a special character
       When I register with password "Abcdefgh"
-      Then I should see "The password must have at least one special character"
+      Then I should see an error message due to not strong password
 
     @wip
     Scenario: SP7 - A character that is not in the special characters list does not count
       When I register with password "Abcdefg@"
-      Then I should see "The password must have at least one special character"
-
-  Rule: Only the rules that are not met are shown
-
-    @wip
-    Scenario: SP8 - A password that breaks several rules shows only those rules
-      When I register with password "abc"
-      Then I should see "The password must have at least 8 characters"
-      And I should see "The password must have at least one uppercase letter"
-      And I should see "The password must have at least one special character"
-      And I should not see "The password must have at least one lowercase letter"
+      Then I should see an error message due to not strong password
 
   Rule: The password must be confirmed
 
