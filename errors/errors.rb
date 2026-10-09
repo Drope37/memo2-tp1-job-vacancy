@@ -46,6 +46,12 @@ class DuplicatedEmailError < StandardError
   end
 end
 
+class InvalidUserError < StandardError
+  def initialize(messages)
+    super(messages.join(', '))
+  end
+end
+
 class TooManyTagsError < StandardError
   DEFAULT_MESSAGE = 'Too many tags'.freeze
 
