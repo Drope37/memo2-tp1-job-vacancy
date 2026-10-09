@@ -37,7 +37,6 @@ Feature: Strong password
 
   Rule: The password must be confirmed
 
-    @wip
     Scenario: SP8 - Cannot register when the confirmation does not match
       When I register with name "John", email "strong@test.com", password "Abcdefg!" and confirmation "Abcdefg?"
       Then I should see "Passwords do not match"
