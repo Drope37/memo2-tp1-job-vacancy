@@ -5,7 +5,6 @@ Feature: Strong password
 
   Rule: The password rules are shown below the password field
 
-    @wip
     Scenario: SP1 - The registration form shows the password rules
       When I access the registration page
       Then I should see the password rules
@@ -45,14 +44,14 @@ Feature: Strong password
   Rule: The password must be confirmed
 
     @wip
-    Scenario: SP9 - Cannot register when the confirmation does not match
+    Scenario: SP8 - Cannot register when the confirmation does not match
       When I register with name "John", email "strong@test.com", password "Abcdefg!" and confirmation "Abcdefg?"
       Then I should see "Passwords do not match"
 
   Rule: Valid fields are kept and the weak password is cleared
 
     @wip
-    Scenario: SP10 - Name and email are kept after a weak password
+    Scenario: SP9 - Name and email are kept after a weak password
       When I register with name "John", email "strong@test.com", password "abc" and confirmation "abc"
       Then the name field should contain "John"
       And the email field should contain "strong@test.com"
@@ -62,7 +61,7 @@ Feature: Strong password
   Rule: Registered users keep their previous password
 
     @wip
-    Scenario: SP11 - A user registered with a weak password can still log in
+    Scenario: SP10 - A user registered with a weak password can still log in
       Given a user is registered with email "old@test.com" and password "weak"
       When I log in with email "old@test.com" and password "weak"
       Then I should see "old@test.com (Free)"
