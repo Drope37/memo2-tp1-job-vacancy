@@ -358,20 +358,13 @@ describe JobBoard do
       expect(offer.is_active).to eq true
     end
 
-    it 'should let an open source user activate the fifth offer' do
-      4.times { save_offer(open_source_owner, active: true) }
-      offer = save_offer(open_source_owner, active: false)
-
-      expect { job_board.activate_offer(offer_id: offer.id, user: open_source_owner) }.not_to raise_error
-    end
-
-    it 'should not let an open source user activate a sixth offer' do
+    it 'should let an open source user activate a sixth offer' do
       5.times { save_offer(open_source_owner, active: true) }
       offer = save_offer(open_source_owner, active: false)
 
-      expect do
-        job_board.activate_offer(offer_id: offer.id, user: open_source_owner)
-      end.to raise_error(ActiveOffersLimitReachedError)
+      job_board.activate_offer(offer_id: offer.id, user: open_source_owner)
+
+      expect(offer.is_active).to eq true
     end
 
     it 'raises an error when the current user is not the owner' do

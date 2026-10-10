@@ -29,7 +29,6 @@ Feature: Open Source subscription
       Given I am logged in as a "Open Source" job offerer
       And I have an inactive "Programmer vacancy" offer in my offers list
 
-    @wip
     Scenario: OSS6 - An Open Source user can activate a sixth offer
       Given I have 5 active offers in my offers list
       When I activate the "Programmer vacancy" offer
