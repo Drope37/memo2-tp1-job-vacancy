@@ -25,4 +25,8 @@ class RegistrationForm
   def without_email
     RegistrationForm.new(name:, password:, password_confirmation:, plan:)
   end
+
+  def without_passwords
+    RegistrationForm.new(name:, email:, plan:)
+  end
 end

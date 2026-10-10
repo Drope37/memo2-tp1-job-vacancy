@@ -8,12 +8,14 @@ class JobBoard
     @user_repository = user_repository
   end
 
-  def register(user)
-    raise DuplicatedEmailError if @user_repository.exists_with_email?(user.email)
+  def register(name:, email:, password:, plan:)
+    raise DuplicatedEmailError if @user_repository.exists_with_email?(email.downcase)
+
+    user = User.new(name:, email:, password:, plan: PlanCatalog.named(plan))
 
     user.plan.valid_email?(user.email)
 
-    @user_repository.save(user)
+    @user_repository.save(user) || raise(InvalidUserError, user.errors.full_messages)
   end
 
   def create_offer(title:, location:, description:, tag_names:, owner:)
