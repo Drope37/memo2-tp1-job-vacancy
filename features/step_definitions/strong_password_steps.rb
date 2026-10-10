@@ -7,7 +7,7 @@ When('I register with password {string}') do |password|
 end
 
 Then('I should see an error message due to not strong password') do
-  expect(page).to have_content('Password is not strong enough')
+  expect(page).to have_content(WeakPasswordError.new.message)
 end
 
 Then('the email field should contain {string}') do |email|
@@ -27,8 +27,5 @@ Given('a user is registered with email {string} and password {string}') do |emai
 end
 
 When('I log in with email {string} and password {string}') do |email, password|
-  visit '/login'
-  fill_in('user[email]', with: email)
-  fill_in('user[password]', with: password)
-  click_button('Login')
+  log_in(email, password)
 end
