@@ -39,5 +39,15 @@ Then('the billing report should be empty') do
 end
 
 Then('the billing report should contain:') do |table|
-  expect(billing_report).to match_array(table.hashes.map { |row| report_row(row) })
+  report_columns = billing_report.map { |entry| entry.slice(*table.headers) }
+  expect(report_columns).to match_array(table.hashes.map { |row| report_row(row) })
+end
+
+Given('a {string} user {string} with {int} offers, {int} of them active') do |plan, email, offers, active_offers|
+  create_user_with_offers(email:, plan:, offers:, active_offers:)
+end
+
+Then('{string} should have to pay {int}') do |email, amount|
+  entry = billing_report.find { |report_entry| report_entry['email'] == email }
+  expect(entry['amount']).to eq amount
 end
