@@ -239,6 +239,21 @@ describe JobBoard do
                            plan: 'Open Source')
       end.not_to raise_error
     end
+
+    context 'when the repository does not save the user' do
+      let(:user_repository) { instance_double(UserRepository, exists_with_email?: false, save: false) }
+      let(:job_board) do
+        described_class.new(job_offer_repository: JobOfferDoubleRepository.new,
+                            job_application_repository: JobApplicationDoubleRepository.new,
+                            clock_repository:, user_repository:)
+      end
+
+      it 'should raise an invalid user error' do
+        expect do
+          job_board.register(name: '', email: 'john@doe.com', password: 'Password!', plan: 'Free')
+        end.to raise_error(InvalidUserError)
+      end
+    end
   end
 
   describe 'create_offer' do
