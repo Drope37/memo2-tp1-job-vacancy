@@ -10,38 +10,42 @@ describe User do
     it { is_expected.to respond_to(:email) }
   end
 
-  it 'should create a user with strong password' do
-    user = described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'Password!',
-                               password_confirmation: 'Password!', plan: FreePlan.new)
-    expect(user).to be_valid
-  end
+  describe 'valid_password' do
+    it 'should create a user with strong password' do
+      user = described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'Password!',
+                                 password_confirmation: 'Password!', plan: FreePlan.new)
+      expect(user).to be_valid
+    end
 
-  it 'should raise an error when password is shorter than 8 characters' do
-    expect do
-      described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'short',
-                          password_confirmation: 'short', plan: FreePlan.new)
-    end.to raise_error(WeakPasswordError)
-  end
+    it 'should raise an error when password is shorter than 8 characters' do
+      expect do
+        described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'Passwo!')
+      end.to raise_error(WeakPasswordError)
+    end
 
-  it 'should raise an error when password has no uppercase letter' do
-    expect do
-      described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'password!',
-                          password_confirmation: 'password', plan: FreePlan.new)
-    end.to raise_error(WeakPasswordError)
-  end
+    it 'should raise an error when password has no uppercase letter' do
+      expect do
+        described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'password!')
+      end.to raise_error(WeakPasswordError)
+    end
 
-  it 'should raise an error when password has no lowercase letter' do
-    expect do
-      described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'PASSWORD!',
-                          password_confirmation: 'PASSWORD!', plan: FreePlan.new)
-    end.to raise_error(WeakPasswordError)
-  end
+    it 'should raise an error when password has no lowercase letter' do
+      expect do
+        described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'PASSWORD!')
+      end.to raise_error(WeakPasswordError)
+    end
 
-  it 'should raise an error when password has no special character' do
-    expect do
-      described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'Password',
-                          password_confirmation: 'Password', plan: FreePlan.new)
-    end.to raise_error(WeakPasswordError)
+    it 'should raise an error when password has no special character' do
+      expect do
+        described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'Password')
+      end.to raise_error(WeakPasswordError)
+    end
+
+    it 'should raise an error when the only special character is not on the list' do
+      expect do
+        described_class.new(name: 'John Doe', email: 'johndoe@test.com', password: 'Password@')
+      end.to raise_error(WeakPasswordError)
+    end
   end
 
   describe 'valid?' do
