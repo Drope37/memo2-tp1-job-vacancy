@@ -51,12 +51,3 @@ Then('{string} should have to pay {int}') do |email, amount|
   entry = billing_report.find { |report_entry| report_entry['email'] == email }
   expect(entry['amount']).to eq amount
 end
-
-Given('a {string} user {string} with {int} offers, {int} of them active') do |plan, email, offers, active_offers|
-  create_user_with_offers(email:, plan:, offers:, active_offers:)
-end
-
-Then('{string} should have to pay {int}') do |email, amount|
-  entry = billing_report.find { |report_entry| report_entry['email'] == email }
-  expect(entry['amount']).to eq amount
-end
