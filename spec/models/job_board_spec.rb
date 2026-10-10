@@ -198,10 +198,6 @@ describe JobBoard do
       UserDoubleRepository.storage = []
     end
 
-    def user_with_email(email)
-      User.new(name: 'John', email:, crypted_password: 'secure_pwd')
-    end
-
     it 'should register a user whose email is not registered' do
       job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!', plan: 'Free')
 
