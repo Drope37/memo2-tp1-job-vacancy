@@ -52,7 +52,6 @@ Feature: Strong password
 
   Rule: Registered users keep their previous password
 
-    @wip
     Scenario: SP10 - A user registered with a weak password can still log in
       Given a user is registered with email "old@test.com" and password "weak"
       When I log in with email "old@test.com" and password "weak"

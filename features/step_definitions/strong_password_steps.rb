@@ -21,3 +21,14 @@ end
 Then('the password confirmation field should be empty') do
   expect(find_field('registration_form[password_confirmation]').value.to_s).to be_empty
 end
+
+Given('a user is registered with email {string} and password {string}') do |email, password|
+  UserRepository.new.save(User.new(name: DEFAULT_NAME, email:, crypted_password: Crypto.encrypt(password)))
+end
+
+When('I log in with email {string} and password {string}') do |email, password|
+  visit '/login'
+  fill_in('user[email]', with: email)
+  fill_in('user[password]', with: password)
+  click_button('Login')
+end
