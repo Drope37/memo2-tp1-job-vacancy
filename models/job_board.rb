@@ -37,7 +37,6 @@ class JobBoard
 
   def activate_offer(offer_id:, user:)
     job_offer = find_owned_offer(offer_id:, user:)
-    user.plan.verify_active_offers_limit(@job_offer_repository.count_active_by(owner: user))
     job_offer.activate
     @job_offer_repository.save(job_offer)
   end
