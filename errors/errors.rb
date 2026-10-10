@@ -90,12 +90,6 @@ class OrgEmailRequiredError < StandardError
   end
 end
 
-class ActiveOffersLimitReachedError < StandardError
-  def initialize(limit)
-    super("You can have at most #{limit} active offers")
-  end
-end
-
 class WeakPasswordError < StandardError
   DEFAULT_MESSAGE = 'Password is not strong enough'.freeze
 

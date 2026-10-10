@@ -112,7 +112,7 @@ JobVacancy::App.controllers :job_offers do
     build_job_board.activate_offer(offer_id: params[:offer_id], user: current_user)
     flash[:success] = 'Offer activated'
     redirect '/job_offers/my'
-  rescue InexistentOfferError, UnauthorizedOfferAccessError, ActiveOffersLimitReachedError => e
+  rescue InexistentOfferError, UnauthorizedOfferAccessError => e
     flash[:error] = e.message
     redirect '/job_offers/my'
   end
