@@ -8,14 +8,15 @@ class User
   attr_reader :plan
 
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
-  MIN_PASSWORD_LENGHT = 8
+  MIN_PASSWORD_LENGTH = 8
+  SPECIAL_CHARACTERS = '¿?¡!#%/()='.freeze
 
   validates :name, :crypted_password, presence: true
   validates :email, presence: true, format: { with: VALID_EMAIL_REGEX,
                                               message: 'invalid' }
 
   def initialize(data = {})
-    valid_password(data[:password]) if data[:password]
+    validate_password(data[:password]) if data[:password]
     @id = data[:id]
     @name = data[:name]
     @email = data[:email]&.downcase
@@ -39,9 +40,10 @@ class User
     end
   end
 
-  def valid_password(password)
-    raise WeakPasswordError unless password.length >= MIN_PASSWORD_LENGHT
-    raise WeakPasswordError unless password.match?(/\A(?=.*[A-Z])(?=.*[a-z])/)
-    raise WeakPasswordError unless password.match?(%r{[¿?¡!#%/()=]})
+  def validate_password(password)
+    raise WeakPasswordError if password.length < MIN_PASSWORD_LENGTH
+    raise WeakPasswordError unless password.match?(/[A-Z]/)
+    raise WeakPasswordError unless password.match?(/[a-z]/)
+    raise WeakPasswordError unless password.count(SPECIAL_CHARACTERS).positive?
   end
 end
