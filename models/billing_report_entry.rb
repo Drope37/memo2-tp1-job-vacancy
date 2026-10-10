@@ -14,4 +14,8 @@ class BillingReportEntry
   def plan_name
     @user.plan.name
   end
+
+  def amount
+    @user.plan.monthly_cost(active_offers)
+  end
 end
