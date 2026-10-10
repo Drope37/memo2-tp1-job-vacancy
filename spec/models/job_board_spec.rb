@@ -382,4 +382,38 @@ describe JobBoard do
       end.to raise_error(UnauthorizedOfferAccessError)
     end
   end
+
+  describe 'billing_report' do
+    before(:each) do
+      UserDoubleRepository.storage = []
+      JobOfferDoubleRepository.storage = []
+    end
+
+    def save_offers(user, amount, active:)
+      amount.times do
+        JobOfferDoubleRepository.new.save(JobOffer.new(title: 'Offer', user_id: user.id, is_active: active))
+      end
+    end
+
+    it 'should be empty when there are no users' do
+      expect(job_board.billing_report).to be_empty
+    end
+
+    it 'should have an entry for every user' do
+      owner
+      other_owner
+
+      expect(job_board.billing_report.size).to eq 2
+    end
+
+    it 'should report the offers and active offers of the user' do
+      save_offers(owner, 2, active: true)
+      save_offers(owner, 1, active: false)
+
+      entry = job_board.billing_report.first
+
+      expect(entry.offers).to eq 3
+      expect(entry.active_offers).to eq 2
+    end
+  end
 end
