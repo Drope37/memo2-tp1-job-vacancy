@@ -13,10 +13,10 @@ def register(email: DEFAULT_EMAIL, name: DEFAULT_NAME, password: DEFAULT_PASSWOR
   click_button('Create')
 end
 
-def log_in(email)
+def log_in(email, password = DEFAULT_PASSWORD)
   visit '/login'
   fill_in('user[email]', with: email)
-  fill_in('user[password]', with: DEFAULT_PASSWORD)
+  fill_in('user[password]', with: password)
   click_button('Login')
 end
 

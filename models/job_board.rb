@@ -1,4 +1,5 @@
 require_relative '../errors/errors'
+require_relative 'billing_report_entry'
 
 class JobBoard
   def initialize(job_offer_repository:, job_application_repository:, clock_repository:, user_repository:)
@@ -39,6 +40,13 @@ class JobBoard
     user.plan.verify_active_offers_limit(@job_offer_repository.count_active_by(owner: user))
     job_offer.activate
     @job_offer_repository.save(job_offer)
+  end
+
+  def billing_report
+    @user_repository.all.map do |user|
+      BillingReportEntry.new(user:, offers: @job_offer_repository.count_by(owner: user),
+                             active_offers: @job_offer_repository.count_active_by(owner: user))
+    end
   end
 
   def apply_to_offer(email:, offer_id:, applicant_name:, applicant_surname:, applicant_birth_date:)

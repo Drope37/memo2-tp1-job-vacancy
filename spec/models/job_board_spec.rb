@@ -198,10 +198,6 @@ describe JobBoard do
       UserDoubleRepository.storage = []
     end
 
-    def user_with_email(email)
-      User.new(name: 'John', email:, crypted_password: 'secure_pwd')
-    end
-
     it 'should register a user whose email is not registered' do
       job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!', plan: 'Free')
 
@@ -238,6 +234,21 @@ describe JobBoard do
         job_board.register(name: 'Test', email: 'test@test.org', password: 'Password!',
                            plan: 'Open Source')
       end.not_to raise_error
+    end
+
+    context 'when the repository does not save the user' do
+      let(:user_repository) { instance_double(UserRepository, exists_with_email?: false, save: false) }
+      let(:job_board) do
+        described_class.new(job_offer_repository: JobOfferDoubleRepository.new,
+                            job_application_repository: JobApplicationDoubleRepository.new,
+                            clock_repository:, user_repository:)
+      end
+
+      it 'should raise an invalid user error' do
+        expect do
+          job_board.register(name: '', email: 'john@doe.com', password: 'Password!', plan: 'Free')
+        end.to raise_error(InvalidUserError)
+      end
     end
   end
 
@@ -369,6 +380,40 @@ describe JobBoard do
       expect do
         job_board.activate_offer(offer_id: offer.id, user: other_owner)
       end.to raise_error(UnauthorizedOfferAccessError)
+    end
+  end
+
+  describe 'billing_report' do
+    before(:each) do
+      UserDoubleRepository.storage = []
+      JobOfferDoubleRepository.storage = []
+    end
+
+    def save_offers(user, amount, active:)
+      amount.times do
+        JobOfferDoubleRepository.new.save(JobOffer.new(title: 'Offer', user_id: user.id, is_active: active))
+      end
+    end
+
+    it 'should be empty when there are no users' do
+      expect(job_board.billing_report).to be_empty
+    end
+
+    it 'should have an entry for every user' do
+      owner
+      other_owner
+
+      expect(job_board.billing_report.size).to eq 2
+    end
+
+    it 'should report the offers and active offers of the user' do
+      save_offers(owner, 2, active: true)
+      save_offers(owner, 1, active: false)
+
+      entry = job_board.billing_report.first
+
+      expect(entry.offers).to eq 3
+      expect(entry.active_offers).to eq 2
     end
   end
 end
