@@ -16,12 +16,23 @@ describe OpenSourcePlan do
     expect { plan.valid_email?('test@test.com') }.to raise_error(OrgEmailRequiredError)
   end
 
-  it 'should allow activating an offer below the active offers limit' do
-    expect { described_class.new.verify_active_offers_limit(4) }.not_to raise_error
-  end
+  describe 'monthly_cost' do
+    subject(:plan) { described_class.new }
 
-  it 'should not allow activating an offer when the active offers limit is reached' do
-    expect { described_class.new.verify_active_offers_limit(5) }
-      .to raise_error(ActiveOffersLimitReachedError, 'You can have at most 5 active offers')
+    it 'should be free with no active offers' do
+      expect(plan.monthly_cost(0)).to eq 0
+    end
+
+    it 'should be free with 5 active offers' do
+      expect(plan.monthly_cost(5)).to eq 0
+    end
+
+    it 'should charge 2 for the sixth active offer' do
+      expect(plan.monthly_cost(6)).to eq 2
+    end
+
+    it 'should charge 2 for each active offer after the fifth' do
+      expect(plan.monthly_cost(7)).to eq 4
+    end
   end
 end

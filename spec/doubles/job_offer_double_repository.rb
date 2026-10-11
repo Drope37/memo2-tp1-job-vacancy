@@ -31,4 +31,8 @@ class JobOfferDoubleRepository
   def count_active_by(owner:)
     self.class.storage.count { |offer| offer.owned_by?(owner) && offer.is_active }
   end
+
+  def count_by(owner:)
+    self.class.storage.count { |offer| offer.owned_by?(owner) }
+  end
 end

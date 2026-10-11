@@ -1,0 +1,58 @@
+Feature: Strong password
+  In order to protect my account from unauthorized access
+  As a job offerer
+  I want my password to meet minimum security requirements
+
+  Rule: The password rules are shown below the password field
+
+    Scenario: SP1 - The registration form shows the password rules
+      When I access the registration page
+      Then I should see the password rules
+
+  Rule: The password needs at least 8 characters, an uppercase letter, a lowercase letter and a special character
+
+    Scenario: SP2 - Register with a strong password of exactly 8 characters
+      When I register with password "Abcdefg!"
+      Then I should see "User created"
+
+    Scenario: SP3 - Cannot register with a password of 7 characters
+      When I register with password "Abcdef!"
+      Then I should see an error message due to not strong password
+
+    Scenario: SP4 - Cannot register with a password without an uppercase letter
+      When I register with password "abcdefg!"
+      Then I should see an error message due to not strong password
+
+    Scenario: SP5 - Cannot register with a password without a lowercase letter
+      When I register with password "ABCDEFG!"
+      Then I should see an error message due to not strong password
+
+    Scenario: SP6 - Cannot register with a password without a special character
+      When I register with password "Abcdefgh"
+      Then I should see an error message due to not strong password
+
+    Scenario: SP7 - A character that is not in the special characters list does not count
+      When I register with password "Abcdefg@"
+      Then I should see an error message due to not strong password
+
+  Rule: The password must be confirmed
+
+    Scenario: SP8 - Cannot register when the confirmation does not match
+      When I register with name "John", email "strong@test.com", password "Abcdefg!" and confirmation "Abcdefg?"
+      Then I should see "Passwords do not match"
+
+  Rule: Valid fields are kept and the weak password is cleared
+
+    Scenario: SP9 - Name and email are kept after a weak password
+      When I register with name "John", email "strong@test.com", password "abc" and confirmation "abc"
+      Then the name field should contain "John"
+      And the email field should contain "strong@test.com"
+      And the password field should be empty
+      And the password confirmation field should be empty
+
+  Rule: Registered users keep their previous password
+
+    Scenario: SP10 - A user registered with a weak password can still log in
+      Given a user is registered with email "old@test.com" and password "weak"
+      When I log in with email "old@test.com" and password "weak"
+      Then I should see "old@test.com (Free)"

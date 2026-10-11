@@ -1,7 +1,9 @@
 DEFAULT_NAME = 'John'.freeze
 DEFAULT_PASSWORD = 'Passw0rd!'.freeze
+DEFAULT_EMAIL = 'john@test.com'.freeze
 
-def register(email:, name: DEFAULT_NAME, password: DEFAULT_PASSWORD, confirmation: DEFAULT_PASSWORD, plan: nil)
+def register(email: DEFAULT_EMAIL, name: DEFAULT_NAME, password: DEFAULT_PASSWORD, confirmation: DEFAULT_PASSWORD,
+             plan: nil)
   visit '/register'
   fill_in('registration_form[name]', with: name)
   fill_in('registration_form[email]', with: email)
@@ -11,10 +13,10 @@ def register(email:, name: DEFAULT_NAME, password: DEFAULT_PASSWORD, confirmatio
   click_button('Create')
 end
 
-def log_in(email)
+def log_in(email, password = DEFAULT_PASSWORD)
   visit '/login'
   fill_in('user[email]', with: email)
-  fill_in('user[password]', with: DEFAULT_PASSWORD)
+  fill_in('user[password]', with: password)
   click_button('Login')
 end
 

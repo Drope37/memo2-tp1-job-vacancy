@@ -46,6 +46,12 @@ class DuplicatedEmailError < StandardError
   end
 end
 
+class InvalidUserError < StandardError
+  def initialize(messages)
+    super(messages.join(', '))
+  end
+end
+
 class TooManyTagsError < StandardError
   DEFAULT_MESSAGE = 'Too many tags'.freeze
 
@@ -84,8 +90,10 @@ class OrgEmailRequiredError < StandardError
   end
 end
 
-class ActiveOffersLimitReachedError < StandardError
-  def initialize(limit)
-    super("You can have at most #{limit} active offers")
+class WeakPasswordError < StandardError
+  DEFAULT_MESSAGE = 'Password is not strong enough'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
   end
 end

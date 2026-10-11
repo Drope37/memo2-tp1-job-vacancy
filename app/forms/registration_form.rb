@@ -18,11 +18,11 @@ class RegistrationForm
     password == password_confirmation
   end
 
-  def to_user
-    User.new(name:, email:, password:, plan: PlanCatalog.named(plan))
-  end
-
   def without_email
     RegistrationForm.new(name:, password:, password_confirmation:, plan:)
+  end
+
+  def without_passwords
+    RegistrationForm.new(name:, email:, plan:)
   end
 end

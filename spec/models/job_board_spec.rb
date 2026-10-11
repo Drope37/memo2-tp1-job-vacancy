@@ -198,36 +198,57 @@ describe JobBoard do
       UserDoubleRepository.storage = []
     end
 
-    def user_with_email(email)
-      User.new(name: 'John', email:, crypted_password: 'secure_pwd')
-    end
-
     it 'should register a user whose email is not registered' do
-      job_board.register(user_with_email('john@doe.com'))
+      job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!', plan: 'Free')
 
       expect(UserDoubleRepository.new.exists_with_email?('john@doe.com')).to eq true
     end
 
     it 'should reject a user whose email is already registered' do
-      job_board.register(user_with_email('john@doe.com'))
+      job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!', plan: 'Free')
 
-      expect { job_board.register(user_with_email('john@doe.com')) }.to raise_error(DuplicatedEmailError)
+      expect do
+        job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!',
+                           plan: 'Free')
+      end.to raise_error(DuplicatedEmailError)
     end
 
     it 'should reject a user whose email is registered with a different case' do
-      job_board.register(user_with_email('john@doe.com'))
+      job_board.register(name: 'John', email: 'john@doe.com', password: 'Password!', plan: 'Free')
 
-      expect { job_board.register(user_with_email('JOHN@doe.com')) }.to raise_error(DuplicatedEmailError)
+      expect do
+        job_board.register(name: 'John', email: 'JOHN@doe.com', password: 'Password!',
+                           plan: 'Free')
+      end.to raise_error(DuplicatedEmailError)
     end
 
     it 'should reject an oper source user whose email is not a .org email' do
-      user = User.new(name: 'Test', email: 'test@test.com', crypted_password: 'secure_pwd', plan: OpenSourcePlan.new)
-      expect { job_board.register(user) }.to raise_error(OrgEmailRequiredError)
+      expect do
+        job_board.register(name: 'Test', email: 'test@test.com', password: 'Password!',
+                           plan: 'Open Source')
+      end.to raise_error(OrgEmailRequiredError)
     end
 
     it 'should register an open source user whose email is a .org email' do
-      user = User.new(name: 'Test', email: 'test@test.org', crypted_password: 'secure_pwd', plan: OpenSourcePlan.new)
-      expect { job_board.register(user) }.not_to raise_error
+      expect do
+        job_board.register(name: 'Test', email: 'test@test.org', password: 'Password!',
+                           plan: 'Open Source')
+      end.not_to raise_error
+    end
+
+    context 'when the repository does not save the user' do
+      let(:user_repository) { instance_double(UserRepository, exists_with_email?: false, save: false) }
+      let(:job_board) do
+        described_class.new(job_offer_repository: JobOfferDoubleRepository.new,
+                            job_application_repository: JobApplicationDoubleRepository.new,
+                            clock_repository:, user_repository:)
+      end
+
+      it 'should raise an invalid user error' do
+        expect do
+          job_board.register(name: '', email: 'john@doe.com', password: 'Password!', plan: 'Free')
+        end.to raise_error(InvalidUserError)
+      end
     end
   end
 
@@ -337,20 +358,13 @@ describe JobBoard do
       expect(offer.is_active).to eq true
     end
 
-    it 'should let an open source user activate the fifth offer' do
-      4.times { save_offer(open_source_owner, active: true) }
-      offer = save_offer(open_source_owner, active: false)
-
-      expect { job_board.activate_offer(offer_id: offer.id, user: open_source_owner) }.not_to raise_error
-    end
-
-    it 'should not let an open source user activate a sixth offer' do
+    it 'should let an open source user activate a sixth offer' do
       5.times { save_offer(open_source_owner, active: true) }
       offer = save_offer(open_source_owner, active: false)
 
-      expect do
-        job_board.activate_offer(offer_id: offer.id, user: open_source_owner)
-      end.to raise_error(ActiveOffersLimitReachedError)
+      job_board.activate_offer(offer_id: offer.id, user: open_source_owner)
+
+      expect(offer.is_active).to eq true
     end
 
     it 'raises an error when the current user is not the owner' do
@@ -359,6 +373,40 @@ describe JobBoard do
       expect do
         job_board.activate_offer(offer_id: offer.id, user: other_owner)
       end.to raise_error(UnauthorizedOfferAccessError)
+    end
+  end
+
+  describe 'billing_report' do
+    before(:each) do
+      UserDoubleRepository.storage = []
+      JobOfferDoubleRepository.storage = []
+    end
+
+    def save_offers(user, amount, active:)
+      amount.times do
+        JobOfferDoubleRepository.new.save(JobOffer.new(title: 'Offer', user_id: user.id, is_active: active))
+      end
+    end
+
+    it 'should be empty when there are no users' do
+      expect(job_board.billing_report).to be_empty
+    end
+
+    it 'should have an entry for every user' do
+      owner
+      other_owner
+
+      expect(job_board.billing_report.size).to eq 2
+    end
+
+    it 'should report the offers and active offers of the user' do
+      save_offers(owner, 2, active: true)
+      save_offers(owner, 1, active: false)
+
+      entry = job_board.billing_report.first
+
+      expect(entry.offers).to eq 3
+      expect(entry.active_offers).to eq 2
     end
   end
 end

@@ -23,20 +23,15 @@ Feature: Open Source subscription
       Then I should see a offer created confirmation message
       And I should see "Programmer vacancy" in my offers list
 
-  Rule: An Open Source user can have at most 5 active offers at the same time
+  Rule: An Open Source user can have any number of active offers
 
     Background:
       Given I am logged in as a "Open Source" job offerer
       And I have an inactive "Programmer vacancy" offer in my offers list
 
-    Scenario: OSS4 - An Open Source user can activate the fifth offer
-      Given I have 4 active offers in my offers list
+    Scenario: OSS6 - An Open Source user can activate a sixth offer
+      Given I have 5 active offers in my offers list
       When I activate the "Programmer vacancy" offer
       Then I should see "Offer activated"
       And the "Programmer vacancy" offer should be active
-
-    Scenario: OSS5 - An Open Source user cannot activate a sixth offer
-      Given I have 5 active offers in my offers list
-      When I activate the "Programmer vacancy" offer
-      Then I should see "You can have at most 5 active offers"
-      And the "Programmer vacancy" offer should not be active
+      

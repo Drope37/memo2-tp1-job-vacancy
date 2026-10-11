@@ -3,5 +3,7 @@ class Plan
 
   def valid_email?(_email); end
 
-  def verify_active_offers_limit(_active_offers); end
+  def monthly_cost(_active_offers)
+    0
+  end
 end
