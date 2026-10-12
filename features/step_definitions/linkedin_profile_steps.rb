@@ -6,3 +6,7 @@ When('I apply with LinkedIn profile {string}') do |linkedin_url|
   fill_in('job_application_form[linkedin_profile_url]', with: linkedin_url)
   click_button('Apply')
 end
+
+Then('I should see an invalid LinkedIn profile error message') do
+  page.should have_content(InvalidLinkedInProfileError.new.message)
+end
