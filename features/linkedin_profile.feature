@@ -25,7 +25,6 @@ Feature: LinkedIn profile in the job application
       When I apply with LinkedIn profile "juanperez"
       Then I should see an invalid LinkedIn profile error message
 
-    @wip
     Scenario: LI5 - Cannot apply with a link that is not from LinkedIn
       When I apply with LinkedIn profile "https://www.github.com/juanperez"
       Then I should see an invalid LinkedIn profile error message

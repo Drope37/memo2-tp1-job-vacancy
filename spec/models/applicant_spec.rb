@@ -52,6 +52,12 @@ describe Applicant do
     end.to raise_error(InvalidLinkedInProfileError)
   end
 
+  it 'should raise an error for a profile url from another domain' do
+    expect do
+      build_applicant(linkedin_profile_url: 'https://github.com/juanperez')
+    end.to raise_error(InvalidLinkedInProfileError)
+  end
+
   describe '#age' do
     it 'returns 18 on the exact day the applicant turns 18' do
       applicant = build_applicant(birth_date: '2008-09-16')
