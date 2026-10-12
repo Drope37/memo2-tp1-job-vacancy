@@ -21,7 +21,6 @@ Feature: LinkedIn profile in the job application
       When I apply
       Then I should receive a mail with offerer info
 
-    @wip
     Scenario: LI4 - Cannot apply with an invalid link
       When I apply with LinkedIn profile "juanperez"
       Then I should see an invalid LinkedIn profile error message

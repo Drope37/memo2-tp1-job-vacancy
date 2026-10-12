@@ -54,10 +54,9 @@ class JobBoard
     end
   end
 
-  def apply_to_offer(email:, offer_id:, applicant_name:, applicant_surname:, applicant_birth_date:)
+  def apply_to_offer(applicant_data:, offer_id:)
     job_offer = find_offer(offer_id)
-    applicant = Applicant.new(email:, name: applicant_name, surname: applicant_surname,
-                              birth_date: applicant_birth_date)
+    applicant = build_applicant(applicant_data)
     raise DuplicatedApplicationError if already_applied?(offer: job_offer, email: applicant.email)
 
     job_application = JobApplication.create_for(applicant:, offer: job_offer,
@@ -90,6 +89,14 @@ class JobBoard
   end
 
   private
+
+  def build_applicant(applicant_data)
+    Applicant.new(email: applicant_data[:email],
+                  name: applicant_data[:name],
+                  surname: applicant_data[:surname],
+                  birth_date: applicant_data[:birth_date],
+                  linkedin_profile_url: applicant_data[:linkedin_profile_url].presence)
+  end
 
   def find_offer(offer_id)
     @job_offer_repository.find(offer_id)

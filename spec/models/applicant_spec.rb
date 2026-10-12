@@ -31,6 +31,27 @@ describe Applicant do
     expect(applicant.birth_date).to eq('1998-04-20')
   end
 
+  it 'should set the applicant linkedin profile url correctly' do
+    applicant = build_applicant(linkedin_profile_url: 'https://www.linkedin.com/in/juan-perez')
+    expect(applicant.instance_variable_get(:@linkedin_profile_url)).to eq('https://www.linkedin.com/in/juan-perez')
+  end
+
+  it 'should set the applicant linkedin profile url without www correctly' do
+    applicant = build_applicant(linkedin_profile_url: 'https://linkedin.com/in/juan-perez')
+    expect(applicant.instance_variable_get(:@linkedin_profile_url)).to eq('https://linkedin.com/in/juan-perez')
+  end
+
+  it 'should initialize without a linkedin profile url' do
+    applicant = build_applicant(linkedin_profile_url: nil)
+    expect(applicant.instance_variable_get(:@linkedin_profile_url)).to be_nil
+  end
+
+  it 'should raise an error for an invalid linkedin profile url' do
+    expect do
+      build_applicant(linkedin_profile_url: 'juanperez')
+    end.to raise_error(InvalidLinkedInProfileError)
+  end
+
   describe '#age' do
     it 'returns 18 on the exact day the applicant turns 18' do
       applicant = build_applicant(birth_date: '2008-09-16')
