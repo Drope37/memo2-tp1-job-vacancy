@@ -24,3 +24,9 @@ Then('I should see a link to {string} for {string}') do |linkedin_url, email|
     page.should have_link(linkedin_url, href: linkedin_url)
   end
 end
+
+Then('I should not see a LinkedIn link for {string}') do |email|
+  within('tr', text: email) do
+    page.should have_no_css('a[href*="linkedin.com"]')
+  end
+end

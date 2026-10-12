@@ -45,7 +45,6 @@ Feature: LinkedIn profile in the job application
       And I see the applicants list for "Python Developer"
       Then I should see a link to "https://www.linkedin.com/in/juanperez" for "applicant@test.com"
 
-    @wip
     Scenario: LI8 - An applicant without a LinkedIn profile has no link
       Given someone applied with the email "applicant@test.com"
       When I access the my offers list page
