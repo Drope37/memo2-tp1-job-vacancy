@@ -9,6 +9,7 @@
     <th>Applicant name</th>
     <th>Applicant surname</th>
     <th>Applicant birthdate</th>
+    <th>Applicant LinkedIn profile</th>
   </tr>
   <% @applicants.each do | applicant| %>
 
@@ -24,6 +25,11 @@
       </td>
       <td>
         <%= applicant.birth_date %>
+      </td>
+      <td>
+        <% if applicant.linkedin_profile_url %>
+          <a href="<%= applicant.linkedin_profile_url %>"><%= applicant.linkedin_profile_url %></a>
+        <% end %>
       </td>
     </tr>
   <% end %>
