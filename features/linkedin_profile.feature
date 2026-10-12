@@ -29,7 +29,6 @@ Feature: LinkedIn profile in the job application
       When I apply with LinkedIn profile "https://www.github.com/juanperez"
       Then I should see an invalid LinkedIn profile error message
 
-    @wip
     Scenario: LI6 - Cannot apply with a domain that only ends like LinkedIn
       When I apply with LinkedIn profile "https://fakelinkedin.com/in/juanperez"
       Then I should see an invalid LinkedIn profile error message
