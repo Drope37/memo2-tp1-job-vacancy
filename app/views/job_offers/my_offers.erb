@@ -39,6 +39,12 @@
 	                </button>
 	       <% end %>
        <% end %>
+	   <% if offer.is_active %>
+			<%- form_tag url(:job_offers, :activate, :offer_id => offer.id), :method => :put, :style => 'display:inline' do %>
+				<button type='submit' title="Deactivate offer" rel='tooltip' class="btn btn-secondary" >Deactivate
+				</button>
+			<% end %>
+		<% end %>
 
       <%= link_to 'Applicants', url_for(:job_offers, :applicants, :offer_id => offer.id), :class => "btn btn-info" %>
     </td>

@@ -8,7 +8,6 @@ Feature: Deactivate offer
 
   Rule: Only active offers have the deactivate button
 
-    @wip
     Scenario: DO1 - An active offer has the deactivate button
       Given I have an active "Programmer vacancy" offer in my offers list
       When I access the my offers list page
