@@ -13,7 +13,7 @@ Feature: Deactivate offer
       When I access the my offers list page
       Then the "Programmer vacancy" offer should have the deactivate button
 
-    @wip
+
     Scenario: DO2 - An inactive offer does not have the deactivate button
       Given I have an inactive "Programmer vacancy" offer in my offers list
       When I access the my offers list page
