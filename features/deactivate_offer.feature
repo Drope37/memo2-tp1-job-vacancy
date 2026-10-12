@@ -21,7 +21,6 @@ Feature: Deactivate offer
 
   Rule: A deactivated offer is no longer shown in the offers list
 
-    @wip
     Scenario: DO3 - Deactivate an active offer
       Given I have an active "Programmer vacancy" offer in my offers list
       When I deactivate the "Programmer vacancy" offer
