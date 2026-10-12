@@ -9,7 +9,6 @@ Feature: LinkedIn profile in the job application
       Given a "Web Programmer" and a "DevOps Engineer" offers exist in the offers list
       And I access the offer form
 
-    @wip
     Scenario: LI1 - Apply with a valid LinkedIn profile
       When I apply with LinkedIn profile "https://www.linkedin.com/in/juanperez"
       Then I should receive a mail with offerer info
