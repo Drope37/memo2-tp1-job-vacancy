@@ -47,8 +47,10 @@ describe JobBoard do
     end
 
     let(:applicant_params) do
-      { email: 'juan@perez.com', offer_id: job_offer.id, applicant_name: 'juan', applicant_surname: 'perez',
-        applicant_birth_date: '1998-10-21' }
+      {
+        applicant_data: { email: 'juan@perez.com', name: 'juan', surname: 'perez', birth_date: '1998-10-21',
+                          linkedin_profile_url: '' }, offer_id: job_offer.id
+      }
     end
 
     it 'I can apply to a job' do
@@ -70,11 +72,10 @@ describe JobBoard do
     end
 
     it 'does not persist an invalid application' do
+      applicant_params[:applicant_data][:name] = ''
       expect do
-        job_board.apply_to_offer(email: 'juan@perez.com', offer_id: job_offer.id, applicant_name: '',
-                                 applicant_surname: 'perez', applicant_birth_date: '1998-10-21')
+        job_board.apply_to_offer(**applicant_params)
       end.to raise_error(ActiveModel::ValidationError)
-
       expect(job_board.already_applied?(email: 'juan@perez.com', offer: job_offer)).to eq false
     end
 
@@ -91,7 +92,7 @@ describe JobBoard do
     end
 
     it 'should raise an error when a minor applies to a job' do
-      applicant_params[:applicant_birth_date] = '2025-10-10'
+      applicant_params[:applicant_data][:birth_date] = '2025-10-10'
       clock_repository.set(Date.new(2026, 11, 13))
       expect do
         job_board.apply_to_offer(**applicant_params)
@@ -110,8 +111,8 @@ describe JobBoard do
 
     it 'should receive a list of the applicants who actually applied for the job' do
       job_board.apply_to_offer(**applicant_params)
-      job_board.apply_to_offer(email: 'jose@nandez.com', offer_id: job_offer.id, applicant_name: 'jose',
-                               applicant_surname: 'nandez', applicant_birth_date: '2000-10-21')
+      applicant_params[:applicant_data][:email] = 'jose@nandez.com'
+      job_board.apply_to_offer(**applicant_params)
       applicants = job_board.get_job_applicants(offer_id: job_offer.id, user: owner)
       expect(applicants.map(&:email)).to eq(%w[juan@perez.com jose@nandez.com])
     end
@@ -165,6 +166,13 @@ describe JobBoard do
       allow(JobVacancy::App).to receive(:deliver)
     end
 
+    let(:applicant_params) do
+      {
+        applicant_data: { email: 'juan@perez.com', name: 'juan', surname: 'perez', birth_date: '1998-10-21',
+                          linkedin_profile_url: '' }, offer_id: job_offer.id
+      }
+    end
+
     it 'removes the offer when the current user is its owner' do
       job_board.remove_offer(offer_id: job_offer.id, user: owner)
       expect do
@@ -173,8 +181,7 @@ describe JobBoard do
     end
 
     it 'also removes the applications submitted to that offer' do
-      job_board.apply_to_offer(email: 'juan@perez.com', offer_id: job_offer.id, applicant_name: 'juan',
-                               applicant_surname: 'perez', applicant_birth_date: '1998-10-21')
+      job_board.apply_to_offer(**applicant_params)
       job_board.remove_offer(offer_id: job_offer.id, user: owner)
       remaining = JobApplicationDoubleRepository.storage.select { |a| a.job_offer_id == job_offer.id }
       expect(remaining).to be_empty
@@ -372,6 +379,34 @@ describe JobBoard do
 
       expect do
         job_board.activate_offer(offer_id: offer.id, user: other_owner)
+      end.to raise_error(UnauthorizedOfferAccessError)
+    end
+  end
+
+  describe 'deactivate_offer' do
+    before(:each) do
+      JobOfferDoubleRepository.storage = []
+    end
+
+    def save_active_offer(user)
+      offer = JobOffer.new(title: 'Offer', user_id: user.id, is_active: true)
+      JobOfferDoubleRepository.new.save(offer)
+      offer
+    end
+
+    it 'should deactivate an offer of its owner' do
+      offer = save_active_offer(owner)
+
+      job_board.deactivate_offer(offer_id: offer.id, user: owner)
+
+      expect(offer.is_active).to eq false
+    end
+
+    it 'raises an error when the current user is not the owner' do
+      offer = save_active_offer(owner)
+
+      expect do
+        job_board.deactivate_offer(offer_id: offer.id, user: other_owner)
       end.to raise_error(UnauthorizedOfferAccessError)
     end
   end

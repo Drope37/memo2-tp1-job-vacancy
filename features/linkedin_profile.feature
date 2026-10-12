@@ -9,22 +9,18 @@ Feature: LinkedIn profile in the job application
       Given a "Web Programmer" and a "DevOps Engineer" offers exist in the offers list
       And I access the offer form
 
-    @wip
     Scenario: LI1 - Apply with a valid LinkedIn profile
       When I apply with LinkedIn profile "https://www.linkedin.com/in/juanperez"
       Then I should receive a mail with offerer info
 
-    @wip
     Scenario: LI2 - Apply with a LinkedIn profile without www
       When I apply with LinkedIn profile "https://linkedin.com/in/juanperez"
       Then I should receive a mail with offerer info
 
-    @wip
     Scenario: LI3 - Apply without a LinkedIn profile
       When I apply
       Then I should receive a mail with offerer info
 
-    @wip
     Scenario: LI4 - Cannot apply with an invalid link
       When I apply with LinkedIn profile "juanperez"
       Then I should see an invalid LinkedIn profile error message
