@@ -1,5 +1,6 @@
 class Applicant
   attr_accessor :email, :name, :surname, :birth_date
+  attr_reader :linkedin_profile_url
 
   BIRTH_DATE_FORMAT = '%Y-%m-%d'.freeze
   LINKEDIN_PROFILE_URL_REGEX = %r{\Ahttps://(www\.)?linkedin\.com/in/[a-zA-Z0-9\-_]+\z}

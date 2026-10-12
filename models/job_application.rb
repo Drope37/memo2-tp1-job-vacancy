@@ -2,7 +2,7 @@ class JobApplication
   include ActiveModel::Validations
 
   attr_accessor :applicant_email, :job_offer, :applicant_name, :applicant_surname, :applicant_birth_date,
-                :application_date, :id, :job_offer_id, :created_on, :updated_on
+                :linkedin_profile_url, :application_date, :id, :job_offer_id, :created_on, :updated_on
   attr_reader :applicant
 
   VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z]+)*\.[a-z]+\z/i
@@ -42,6 +42,7 @@ class JobApplication
     @applicant_name = applicant.name
     @applicant_surname = applicant.surname
     @applicant_birth_date = applicant.birth_date
+    @linkedin_profile_url = applicant.linkedin_profile_url
     @application_date = application_date
   end
 

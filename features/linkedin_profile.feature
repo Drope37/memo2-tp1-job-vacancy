@@ -39,7 +39,6 @@ Feature: LinkedIn profile in the job application
       Given I am logged in as job offerer
       And I create a new offer with "Python Developer" as the title
 
-    @wip
     Scenario: LI7 - An applicant with a LinkedIn profile has a link to it
       Given someone applied with the email "applicant@test.com" and LinkedIn profile "https://www.linkedin.com/in/juanperez"
       When I access the my offers list page

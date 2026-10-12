@@ -12,7 +12,8 @@ Then('I should see an invalid LinkedIn profile error message') do
 end
 
 Given('someone applied with the email {string} and LinkedIn profile {string}') do |email, linkedin_url|
-  applicant = Applicant.new(email:, name: 'Juan', surname: 'Perez', birth_date: '1998-04-20', linkedin_profile_url: linkedin_url)
+  applicant = Applicant.new(email:, name: 'Juan', surname: 'Perez', birth_date: '1998-04-20',
+                            linkedin_profile_url: linkedin_url)
   offer = JobOfferRepository.new.search_by_title('Python Developer').first
   job_application = JobApplication.create_for(applicant:, offer:, application_date: Date.today)
   JobApplicationRepository.new.save(job_application)
