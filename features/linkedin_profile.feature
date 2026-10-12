@@ -17,7 +17,6 @@ Feature: LinkedIn profile in the job application
       When I apply with LinkedIn profile "https://linkedin.com/in/juanperez"
       Then I should receive a mail with offerer info
 
-    @wip
     Scenario: LI3 - Apply without a LinkedIn profile
       When I apply
       Then I should receive a mail with offerer info
