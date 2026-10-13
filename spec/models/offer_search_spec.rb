@@ -11,4 +11,8 @@ describe OfferSearch do
   it 'should not match an offer that does not have the searched tag' do
     expect(described_class.new('elixir').matches?(job_offer)).to be false
   end
+
+  it 'should match an offer whose title contains the searched text' do
+    expect(described_class.new('Ruby dev').matches?(job_offer)).to be true
+  end
 end

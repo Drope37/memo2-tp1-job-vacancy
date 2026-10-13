@@ -4,6 +4,6 @@ class OfferSearch
   end
 
   def matches?(job_offer)
-    job_offer.tag_list.has_tag?(@text)
+    job_offer.title.include?(@text) || job_offer.tag_list.has_tag?(@text)
   end
 end
