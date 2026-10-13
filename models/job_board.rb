@@ -41,6 +41,12 @@ class JobBoard
     @job_offer_repository.save(job_offer)
   end
 
+  def deactivate_offer(offer_id:, user:)
+    job_offer = find_owned_offer(offer_id:, user:)
+    job_offer.deactivate
+    @job_offer_repository.save(job_offer)
+  end
+
   def billing_report
     @user_repository.all.map do |user|
       BillingReportEntry.new(user:, offers: @job_offer_repository.count_by(owner: user),

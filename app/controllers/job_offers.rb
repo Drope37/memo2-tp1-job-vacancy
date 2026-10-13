@@ -117,6 +117,15 @@ JobVacancy::App.controllers :job_offers do
     redirect '/job_offers/my'
   end
 
+  put :deactivate, with: :offer_id do
+    build_job_board.deactivate_offer(offer_id: params[:offer_id], user: current_user)
+    flash[:success] = 'Offer deactivated'
+    redirect '/job_offers/my'
+  rescue InexistentOfferError, UnauthorizedOfferAccessError => e
+    flash[:error] = e.message
+    redirect '/job_offers/my'
+  end
+
   delete :destroy do
     build_job_board.remove_offer(offer_id: params[:offer_id], user: current_user)
     flash[:success] = 'Offer deleted'

@@ -376,6 +376,34 @@ describe JobBoard do
     end
   end
 
+  describe 'deactivate_offer' do
+    before(:each) do
+      JobOfferDoubleRepository.storage = []
+    end
+
+    def save_active_offer(user)
+      offer = JobOffer.new(title: 'Offer', user_id: user.id, is_active: true)
+      JobOfferDoubleRepository.new.save(offer)
+      offer
+    end
+
+    it 'should deactivate an offer of its owner' do
+      offer = save_active_offer(owner)
+
+      job_board.deactivate_offer(offer_id: offer.id, user: owner)
+
+      expect(offer.is_active).to eq false
+    end
+
+    it 'raises an error when the current user is not the owner' do
+      offer = save_active_offer(owner)
+
+      expect do
+        job_board.deactivate_offer(offer_id: offer.id, user: other_owner)
+      end.to raise_error(UnauthorizedOfferAccessError)
+    end
+  end
+
   describe 'billing_report' do
     before(:each) do
       UserDoubleRepository.storage = []

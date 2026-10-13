@@ -107,6 +107,12 @@ Given('I have an inactive {string} offer in my offers list') do |title|
   JobOfferRepository.new.save(offer)
 end
 
+Given('I have an active {string} offer in my offers list') do |title|
+  offer = JobOffer.new(title:, location: 'a nice job', description: 'a nice job', is_active: true)
+  offer.owner = @offerer
+  JobOfferRepository.new.save(offer)
+end
+
 When('I activate the {string} offer') do |title|
   visit '/job_offers/my'
   within(offer_row(title)) { click_button('Activate') }
