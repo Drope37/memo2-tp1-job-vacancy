@@ -16,10 +16,6 @@ class TagList
     @tags.empty?
   end
 
-  def has_tag?(tag_name)
-    @tags.any? { |tag| tag.name == tag_name }
-  end
-
   def includes_in_a_row?(tag_names)
     return false if tag_names.empty?
 

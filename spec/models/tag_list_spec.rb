@@ -47,22 +47,6 @@ describe TagList do
     end
   end
 
-  describe 'has_tag?' do
-    let(:tag_list) { described_class.new(%w[ruby rails]) }
-
-    it 'should be true when it has the tag' do
-      expect(tag_list.has_tag?('rails')).to be true
-    end
-
-    it 'should be false when it does not have the tag' do
-      expect(tag_list.has_tag?('elixir')).to be false
-    end
-
-    it 'should be false when the tag only matches partially' do
-      expect(tag_list.has_tag?('rail')).to be false
-    end
-  end
-
   describe 'includes_in_a_row?' do
     let(:tag_list) { described_class.new(%w[java go ruby]) }
 
@@ -80,6 +64,10 @@ describe TagList do
 
     it 'should be false when no tags are searched' do
       expect(tag_list.includes_in_a_row?([])).to be false
+    end
+
+    it 'should be false when a tag only matches partially' do
+      expect(tag_list.includes_in_a_row?(%w[rub])).to be false
     end
   end
 end
