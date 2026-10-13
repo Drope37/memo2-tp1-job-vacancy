@@ -16,7 +16,7 @@ Feature: LinkedIn profile in the job application
     Scenario: LI2 - Apply with a LinkedIn profile without www
       When I apply with LinkedIn profile "https://linkedin.com/in/juanperez"
       Then I should receive a mail with offerer info
-    @wip
+
     Scenario: LI3 - Apply with a LinkedIn profile without https
       When I apply with LinkedIn profile "www.linkedin.com/in/juanperez"
       Then I should receive a mail with offerer info
