@@ -41,6 +41,11 @@ describe Applicant do
     expect(applicant.instance_variable_get(:@linkedin_profile_url)).to eq('https://linkedin.com/in/juan-perez')
   end
 
+  it 'should set the applicant linkedin profile url without https' do
+    applicant = build_applicant(linkedin_profile_url: 'www.linkedin.com/in/juan-perez')
+    expect(applicant.instance_variable_get(:@linkedin_profile_url)).to eq('https://www.linkedin.com/in/juan-perez')
+  end
+
   it 'should initialize without a linkedin profile url' do
     applicant = build_applicant(linkedin_profile_url: nil)
     expect(applicant.instance_variable_get(:@linkedin_profile_url)).to be_nil

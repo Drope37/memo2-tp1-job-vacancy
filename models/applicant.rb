@@ -3,7 +3,7 @@ class Applicant
   attr_reader :linkedin_profile_url
 
   BIRTH_DATE_FORMAT = '%Y-%m-%d'.freeze
-  LINKEDIN_PROFILE_URL_REGEX = %r{\Ahttps://(www\.)?linkedin\.com/in/[a-zA-Z0-9\-_]+\z}
+  LINKEDIN_PROFILE_URL_REGEX = %r{\A(https://)?(www\.)?linkedin\.com/in/[a-zA-Z0-9\-_]+\z}
 
   def initialize(email:, name:, surname:, birth_date:, linkedin_profile_url: nil)
     validate_linkedin_profile(linkedin_profile_url) unless linkedin_profile_url.nil?
@@ -11,7 +11,7 @@ class Applicant
     @name = name
     @surname = surname
     @birth_date = birth_date
-    @linkedin_profile_url = linkedin_profile_url
+    @linkedin_profile_url = normalize_linkedin_profile(linkedin_profile_url)
   end
 
   def parsed_birth_date
@@ -37,5 +37,11 @@ class Applicant
 
   def validate_linkedin_profile(linkedin_profile_url)
     raise InvalidLinkedInProfileError unless linkedin_profile_url.match?(LINKEDIN_PROFILE_URL_REGEX)
+  end
+
+  def normalize_linkedin_profile(linkedin_profile_url)
+    return if linkedin_profile_url.nil?
+
+    linkedin_profile_url.start_with?('https://') ? linkedin_profile_url : "https://#{linkedin_profile_url}"
   end
 end
