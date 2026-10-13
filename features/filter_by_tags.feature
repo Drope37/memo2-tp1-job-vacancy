@@ -40,25 +40,21 @@ Feature: Filter offers by tags
 
   Rule: Searching several tags finds the offers that have them in the same order
 
-    @wip
     Scenario: FT7 - Search several tags in the same order as the offer
       When I search the offers for "java,ruby"
       Then I should see "Fullstack developer" in the search results
       And I should not see "Ruby developer" in the search results
       And I should not see "Java developer" in the search results
 
-    @wip
     Scenario: FT8 - Search several tags in a different order
       When I search the offers for "ruby,java"
       Then I should see no offers in the search results
 
-    @wip
     Scenario: FT9 - The offer can have more tags than the searched ones
       Given I have an active "Backend developer" offer with "java,go,ruby" as tags
       When I search the offers for "java,go"
       Then I should see "Backend developer" in the search results
 
-    @wip
     Scenario: FT10 - The searched tags must be next to each other in the offer
       Given I have an active "Backend developer" offer with "java,go,ruby" as tags
       When I search the offers for "java,ruby"
