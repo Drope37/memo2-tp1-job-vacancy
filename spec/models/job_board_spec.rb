@@ -444,4 +444,23 @@ describe JobBoard do
       expect(entry.active_offers).to eq 2
     end
   end
+
+  describe 'search_offers' do
+    before(:each) do
+      JobOfferDoubleRepository.storage = []
+    end
+
+    def save_offer(title, tag_names)
+      JobOfferDoubleRepository.new.save(JobOffer.new({ title:, user_id: owner.id }, TagList.new(tag_names)))
+    end
+
+    it 'should return the offers that match the search' do
+      save_offer('Ruby developer', %w[ruby rails])
+      save_offer('Java developer', %w[java spring])
+
+      offers = job_board.search_offers(text: 'rails')
+
+      expect(offers.map(&:title)).to eq ['Ruby developer']
+    end
+  end
 end

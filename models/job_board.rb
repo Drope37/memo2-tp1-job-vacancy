@@ -1,5 +1,6 @@
 require_relative '../errors/errors'
 require_relative 'billing_report_entry'
+require_relative 'offer_search'
 
 class JobBoard
   def initialize(job_offer_repository:, job_application_repository:, clock_repository:, user_repository:)
@@ -86,6 +87,11 @@ class JobBoard
     job_offer = find_owned_offer(offer_id:, user:)
     @job_application_repository.delete_all_for(job_offer)
     @job_offer_repository.destroy(job_offer)
+  end
+
+  def search_offers(text:)
+    offer_search = OfferSearch.new(text)
+    @job_offer_repository.all.select { |job_offer| offer_search.matches?(job_offer) }
   end
 
   private
