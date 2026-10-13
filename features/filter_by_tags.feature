@@ -30,7 +30,6 @@ Feature: Filter offers by tags
 
   Rule: The search is case insensitive
 
-    @wip
     Scenario: FT5 - Search a tag in uppercase
       When I search the offers for "RAILS"
       Then I should see "Ruby developer" in the search results

@@ -15,4 +15,8 @@ describe OfferSearch do
   it 'should match an offer whose title contains the searched text' do
     expect(described_class.new('Ruby dev').matches?(job_offer)).to be true
   end
+
+  it 'should match an offer by its tag regardless of capitalization' do
+    expect(described_class.new('RAILS').matches?(job_offer)).to be true
+  end
 end
