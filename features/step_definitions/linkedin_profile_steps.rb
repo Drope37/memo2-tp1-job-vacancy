@@ -1,7 +1,4 @@
 When('I apply with LinkedIn profile {string}') do |linkedin_url|
-  if File.exist?("#{Padrino.root}/tmp/emails/applicant@test.com")
-    File.delete("#{Padrino.root}/tmp/emails/applicant@test.com")
-  end
   fill_in('job_application_form[applicant_email]', with: 'applicant@test.com')
   fill_in('job_application_form[applicant_name]', with: 'Juan')
   fill_in('job_application_form[applicant_surname]', with: 'Perez')
