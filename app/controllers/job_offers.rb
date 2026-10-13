@@ -47,7 +47,7 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :search do
-    @offers = JobOfferRepository.new.search_by_title(params[:q])
+    @offers = build_job_board.search_offers(text: params[:q])
     render 'job_offers/list'
   end
 

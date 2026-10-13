@@ -10,24 +10,20 @@ Feature: Filter offers by tags
 
   Rule: The search box also searches the tags of the offers
 
-    @wip
     Scenario: FT1 - Search an existing tag
       When I search the offers for "rails"
       Then I should see "Ruby developer" in the search results
       And I should not see "Java developer" in the search results
       And I should not see "Fullstack developer" in the search results
 
-    @wip
     Scenario: FT2 - Search a tag that no offer has
       When I search the offers for "elixir"
       Then I should see no offers in the search results
 
-    @wip
     Scenario: FT3 - A tag must match completely
       When I search the offers for "rail"
       Then I should not see "Ruby developer" in the search results
 
-    @wip
     Scenario: FT4 - The search still finds offers by title
       When I search the offers for "Java developer"
       Then I should see "Java developer" in the search results
