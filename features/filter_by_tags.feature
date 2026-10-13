@@ -34,7 +34,6 @@ Feature: Filter offers by tags
       When I search the offers for "RAILS"
       Then I should see "Ruby developer" in the search results
 
-    @wip
     Scenario: FT6 - Search a title in lowercase
       When I search the offers for "java developer"
       Then I should see "Java developer" in the search results

@@ -1,9 +1,9 @@
 class OfferSearch
   def initialize(text)
-    @text = text
+    @text = text.downcase
   end
 
   def matches?(job_offer)
-    job_offer.title.include?(@text) || job_offer.tag_list.has_tag?(@text.downcase)
+    job_offer.title.downcase.include?(@text) || job_offer.tag_list.has_tag?(@text)
   end
 end
