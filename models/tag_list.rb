@@ -15,4 +15,8 @@ class TagList
   def empty?
     @tags.empty?
   end
+
+  def has_tag?(tag_name)
+    @tags.any? { |tag| tag.name == tag_name }
+  end
 end
