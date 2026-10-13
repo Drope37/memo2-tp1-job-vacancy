@@ -51,6 +51,16 @@ describe JobOfferRepository do
     expect(saved_offer.tag_list.tags.map(&:name)).to match_array(%w[ruby java python])
   end
 
+  it 'should keep the order of the tags when loading a job offer' do
+    tag_list = TagList.new(%w[ruby java python])
+    job_offer = JobOffer.new({ title: 'a title', is_active: true, user_id: owner.id }, tag_list)
+    repository.save(job_offer)
+
+    saved_offer = repository.find(job_offer.id)
+
+    expect(saved_offer.tag_list.tags.map(&:name)).to eq %w[ruby java python]
+  end
+
   describe 'count_created_by' do
     def save_offer(created_on:, user: owner)
       repository.save(JobOffer.new(title: 'a title', created_on:, user_id: user.id))

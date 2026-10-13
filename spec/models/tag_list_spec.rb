@@ -46,4 +46,28 @@ describe TagList do
       expect(tag_list.tags.empty?).to be false
     end
   end
+
+  describe 'includes_in_a_row?' do
+    let(:tag_list) { described_class.new(%w[java go ruby]) }
+
+    it 'should be true when it has the tags in the same order and next to each other' do
+      expect(tag_list.includes_in_a_row?(%w[java go])).to be true
+    end
+
+    it 'should be false when it has the tags in another order' do
+      expect(tag_list.includes_in_a_row?(%w[go java])).to be false
+    end
+
+    it 'should be false when the tags are not next to each other' do
+      expect(tag_list.includes_in_a_row?(%w[java ruby])).to be false
+    end
+
+    it 'should be false when no tags are searched' do
+      expect(tag_list.includes_in_a_row?([])).to be false
+    end
+
+    it 'should be false when a tag only matches partially' do
+      expect(tag_list.includes_in_a_row?(%w[rub])).to be false
+    end
+  end
 end

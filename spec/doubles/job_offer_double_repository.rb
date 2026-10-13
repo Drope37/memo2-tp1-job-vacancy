@@ -15,6 +15,10 @@ class JobOfferDoubleRepository
     true
   end
 
+  def all_active
+    self.class.storage.select(&:is_active)
+  end
+
   def count_created_by(owner:, since:)
     self.class.storage.count { |offer| offer.owner.id == owner.id && offer.created_on >= since }
   end

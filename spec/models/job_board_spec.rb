@@ -444,4 +444,30 @@ describe JobBoard do
       expect(entry.active_offers).to eq 2
     end
   end
+
+  describe 'search_offers' do
+    before(:each) do
+      JobOfferDoubleRepository.storage = []
+    end
+
+    def save_offer(title, tag_names, is_active: true)
+      offer = JobOffer.new({ title:, user_id: owner.id, is_active: }, TagList.new(tag_names))
+      JobOfferDoubleRepository.new.save(offer)
+    end
+
+    it 'should return the offers that match the search' do
+      save_offer('Ruby developer', %w[ruby rails])
+      save_offer('Java developer', %w[java spring])
+
+      offers = job_board.search_offers(text: 'rails')
+
+      expect(offers.map(&:title)).to eq ['Ruby developer']
+    end
+
+    it 'should not return the inactive offers' do
+      save_offer('Ruby developer', %w[ruby rails], is_active: false)
+
+      expect(job_board.search_offers(text: 'rails')).to be_empty
+    end
+  end
 end
