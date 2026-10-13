@@ -1,0 +1,14 @@
+require 'spec_helper'
+require_relative '../../models/offer_search'
+
+describe OfferSearch do
+  let(:job_offer) { JobOffer.new({ title: 'Ruby developer' }, TagList.new(%w[ruby rails])) }
+
+  it 'should match an offer that has the searched tag' do
+    expect(described_class.new('rails').matches?(job_offer)).to be true
+  end
+
+  it 'should not match an offer that does not have the searched tag' do
+    expect(described_class.new('elixir').matches?(job_offer)).to be false
+  end
+end
