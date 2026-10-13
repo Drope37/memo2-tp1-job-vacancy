@@ -91,7 +91,7 @@ class JobBoard
 
   def search_offers(text:)
     offer_search = OfferSearch.new(text)
-    @job_offer_repository.all.select { |job_offer| offer_search.matches?(job_offer) }
+    @job_offer_repository.all_active.select { |job_offer| offer_search.matches?(job_offer) }
   end
 
   private
