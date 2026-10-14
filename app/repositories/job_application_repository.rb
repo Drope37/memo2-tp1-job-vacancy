@@ -24,6 +24,7 @@ class JobApplicationRepository < BaseRepository
       applicant_surname: application.applicant_surname,
       applicant_email: application.applicant_email.downcase,
       applicant_birth_date: application.parsed_birth_date,
+      linkedin_profile_url: application.linkedin_profile_url,
       job_offer_id: application.job_offer.id
     }
   end
@@ -33,6 +34,7 @@ class JobApplicationRepository < BaseRepository
   def build_applicant(a_record)
     Applicant.new(email: a_record[:applicant_email], name: a_record[:applicant_name],
                   surname: a_record[:applicant_surname],
-                  birth_date: a_record[:applicant_birth_date].strftime('%Y-%m-%d'))
+                  birth_date: a_record[:applicant_birth_date].strftime('%Y-%m-%d'),
+                  linkedin_profile_url: a_record[:linkedin_profile_url])
   end
 end

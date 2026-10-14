@@ -47,16 +47,16 @@ JobVacancy::App.controllers :job_offers do
   end
 
   post :search do
-    @offers = JobOfferRepository.new.search_by_title(params[:q])
+    @offers = build_job_board.search_offers(text: params[:q])
     render 'job_offers/list'
   end
 
   post :apply, with: :offer_id do
-    build_job_board.apply_to_offer(email: applicant_email, offer_id: params[:offer_id], applicant_name:,
-                                   applicant_surname:, applicant_birth_date:)
+    form = JobApplicationForm.new(params[:job_application_form])
+    build_job_board.apply_to_offer(applicant_data: form.applicant_data, offer_id: params[:offer_id])
     flash[:success] = 'Contact information sent.'
     redirect '/job_offers'
-  rescue DuplicatedApplicationError, AgeRestrictionApplicationError => e
+  rescue DuplicatedApplicationError, AgeRestrictionApplicationError, InvalidLinkedInProfileError => e
     flash.now[:error] = e.message
     render_apply_form(params[:offer_id])
   rescue ActiveModel::ValidationError => e

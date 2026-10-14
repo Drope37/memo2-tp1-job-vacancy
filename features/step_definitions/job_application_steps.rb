@@ -66,8 +66,8 @@ When('I apply with birth date: {string}') do |birth_date|
 end
 
 When('I try to apply to the {string} offer with the email {string}') do |job_offer_name, email|
-  jo = JobOfferRepository.new.search_by_title(job_offer_name).first
-  visit "/job_offers/apply/#{jo.id}"
+  @job_offer = JobOfferRepository.new.search_by_title(job_offer_name).first
+  visit "/job_offers/apply/#{@job_offer.id}"
   fill_in('job_application_form[applicant_email]', with: email)
   fill_in('job_application_form[applicant_name]', with: 'Juan')
   fill_in('job_application_form[applicant_surname]', with: 'Perez')

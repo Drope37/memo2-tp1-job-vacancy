@@ -22,7 +22,8 @@ describe JobApplicationRepository do
   end
 
   let(:valid_attrs) do
-    { applicant: Applicant.new(email: 'joe@doe.com', name: 'Juan', surname: 'Perez', birth_date: '1998-04-20'),
+    { applicant: Applicant.new(email: 'joe@doe.com', name: 'Juan', surname: 'Perez', birth_date: '1998-04-20',
+                               linkedin_profile_url: 'https://www.linkedin.com/in/juan-perez'),
       offer: job_offer, application_date: Date.new(2026, 9, 13) }
   end
 
@@ -94,6 +95,16 @@ describe JobApplicationRepository do
       JobOfferRepository.new.destroy(job_offer)
 
       expect(repository.get_applicants_for(job_offer:)).to eq []
+    end
+  end
+
+  describe 'Linkedin profile' do
+    it 'should keep the Linkedin profile of the applicant' do
+      application = JobApplication.create_for(**valid_attrs)
+      repository.save(application)
+
+      applicants = repository.get_applicants_for(job_offer:)
+      expect(applicants.first.linkedin_profile_url).to eq 'https://www.linkedin.com/in/juan-perez'
     end
   end
 end

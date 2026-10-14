@@ -15,4 +15,16 @@ class TagList
   def empty?
     @tags.empty?
   end
+
+  def includes_in_a_row?(tag_names)
+    return false if tag_names.empty?
+
+    names.each_cons(tag_names.length).include?(tag_names)
+  end
+
+  private
+
+  def names
+    @tags.map(&:name)
+  end
 end

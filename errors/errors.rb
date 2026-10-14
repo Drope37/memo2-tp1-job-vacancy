@@ -97,3 +97,11 @@ class WeakPasswordError < StandardError
     super
   end
 end
+
+class InvalidLinkedInProfileError < StandardError
+  DEFAULT_MESSAGE = 'Invalid LinkedIn profile URL'.freeze
+
+  def initialize(msg = DEFAULT_MESSAGE)
+    super
+  end
+end

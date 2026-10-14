@@ -53,6 +53,7 @@ class JobOfferRepository < BaseRepository
 
     tag_names = DB[:job_offer_tags]
                 .where(job_offer_id: job_offer.id)
+                .order(:id)
                 .select_map(:tag)
     job_offer.tag_list = TagList.new(tag_names)
     job_offer
